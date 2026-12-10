@@ -29,7 +29,7 @@
 <meta property="og:image" content="https://momoeqwq.github.io/2026/11/27/ComfyUI%E4%B8%8EAIGC%E6%96%87%E7%94%9F%E5%9B%BE%E5%88%9D%E8%AF%95/1795811256770.png">
 <meta property="og:image" content="https://momoeqwq.github.io/2026/11/27/ComfyUI%E4%B8%8EAIGC%E6%96%87%E7%94%9F%E5%9B%BE%E5%88%9D%E8%AF%95/1795811539150.png">
 <meta property="og:image" content="https://momoeqwq.github.io/2026/11/27/ComfyUI%E4%B8%8EAIGC%E6%96%87%E7%94%9F%E5%9B%BE%E5%88%9D%E8%AF%95/1795811404377.png">
-<meta property="og:image" content="https://momoeqwq.github.io/2026/04/01/2027%E6%9A%91%E6%9C%9F%E5%AE%9E%E4%B9%A0%E9%9D%A2%E8%AF%95%E5%87%86%E5%A4%87/%E7%94%9F%E5%9B%BE%E5%88%9D%E8%AF%95/1795813820327.png">
+<meta property="og:image" content="https://momoeqwq.github.io/2026/11/27/ComfyUI%E4%B8%8EAIGC%E6%96%87%E7%94%9F%E5%9B%BE%E5%88%9D%E8%AF%95/1795813820327.png">
 <meta property="og:image" content="https://momoeqwq.github.io/2026/11/27/ComfyUI%E4%B8%8EAIGC%E6%96%87%E7%94%9F%E5%9B%BE%E5%88%9D%E8%AF%95/1795811127371.png">
 <meta property="og:image" content="https://momoeqwq.github.io/2026/11/27/ComfyUI%E4%B8%8EAIGC%E6%96%87%E7%94%9F%E5%9B%BE%E5%88%9D%E8%AF%95/1795811997495.png">
 <meta property="og:image" content="https://momoeqwq.github.io/2026/11/27/ComfyUI%E4%B8%8EAIGC%E6%96%87%E7%94%9F%E5%9B%BE%E5%88%9D%E8%AF%95/1795811873260.png">
@@ -85,7 +85,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"momoeqwq.github.io","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":2,"color":"#3f96a8","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"momoeqwq.github.io","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":["home"]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":2,"color":"#3f96a8","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -225,7 +225,7 @@
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="ComfyUI与AIGC文生图初试"></span>
+            <span id="subtitle">ComfyUI与AIGC文生图初试</span>
           
         </div>
 
@@ -307,7 +307,7 @@
 <p>简单来说就是把一张空白图像以及加载好的网络、正反向的条件prompt传入K采样器，微调一些参数，然后加一个VAE解码（因为采样器输出人看不懂，得转成SRGB这种人能看懂的图），最后保存。这东西挺像蓝图之类的可视化编程，现在的工具还真是方便啊。了解一些基本可调参数决定了什么以后，再加入文档介绍的一些常用的节点，效果就非常好了：</p>
 <p><img src="/2026/11/27/ComfyUI%E4%B8%8EAIGC%E6%96%87%E7%94%9F%E5%9B%BE%E5%88%9D%E8%AF%95/1795811539150.png" srcset="/img/loading.gif" lazyload alt="一个引入LORA和采样的最简易工作流"></p>
 <p>当然这里还封装了一个先用模型放缩高清化再传统缩放回目标分辨率的子工作流，就是“高清修复”节点。</p>
-<p><img src="/2026/11/27/ComfyUI%E4%B8%8EAIGC%E6%96%87%E7%94%9F%E5%9B%BE%E5%88%9D%E8%AF%95/1795811404377.png" srcset="/img/loading.gif" lazyload alt="一个引入LORA和采样的最简易工作流成品"><br><img src="/2026/04/01/2027%E6%9A%91%E6%9C%9F%E5%AE%9E%E4%B9%A0%E9%9D%A2%E8%AF%95%E5%87%86%E5%A4%87/%E7%94%9F%E5%9B%BE%E5%88%9D%E8%AF%95/1795813820327.png" srcset="/img/loading.gif" lazyload alt="成品2：修改背景"></p>
+<p><img src="/2026/11/27/ComfyUI%E4%B8%8EAIGC%E6%96%87%E7%94%9F%E5%9B%BE%E5%88%9D%E8%AF%95/1795811404377.png" srcset="/img/loading.gif" lazyload alt="一个引入LORA和采样的最简易工作流成品"><br><img src="/2026/11/27/ComfyUI%E4%B8%8EAIGC%E6%96%87%E7%94%9F%E5%9B%BE%E5%88%9D%E8%AF%95/1795813820327.png" srcset="/img/loading.gif" lazyload alt="成品2：修改背景"></p>
 <p>效果很棒。</p>
 <p>因为生图（炼丹）需要微调，所以今天最终的成品主要是借助AI生成的一些复杂调优工作流，比如局部优化或者上色调优之类的。因为笔者也不是学美术的，大部分东西还得依赖prompt去调优。</p>
 <p><img src="/2026/11/27/ComfyUI%E4%B8%8EAIGC%E6%96%87%E7%94%9F%E5%9B%BE%E5%88%9D%E8%AF%95/1795811127371.png" srcset="/img/loading.gif" lazyload alt="复杂工作流展示：重新上色"></p>
@@ -538,21 +538,6 @@
 <script  src="/js/events.js" ></script>
 <script  src="/js/plugins.js" ></script>
 
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
 
 
 

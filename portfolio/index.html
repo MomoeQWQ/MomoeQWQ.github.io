@@ -28,7 +28,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://momoeqwq.github.io/img/%E5%AE%88%E6%9C%9B%E5%85%88%E9%94%8B%E2%80%9C%E7%8C%8E%E7%A9%BA%E2%80%9D%EF%BC%88Tracer%EF%BC%89%E6%8A%80%E8%83%BD%E6%8A%80%E8%83%BD%E7%BB%84%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%BA%95%E5%B1%82%E9%80%BB%E8%BE%91%E6%8B%86%E8%A7%A3/1774357870598.png">
 <meta property="article:published_time" content="2026-11-13T14:10:00.000Z">
-<meta property="article:modified_time" content="2026-11-25T22:37:28.310Z">
+<meta property="article:modified_time" content="2026-12-10T15:54:57.953Z">
 <meta property="article:author" content="Momoe">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://momoeqwq.github.io/img/%E5%AE%88%E6%9C%9B%E5%85%88%E9%94%8B%E2%80%9C%E7%8C%8E%E7%A9%BA%E2%80%9D%EF%BC%88Tracer%EF%BC%89%E6%8A%80%E8%83%BD%E6%8A%80%E8%83%BD%E7%BB%84%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%BA%95%E5%B1%82%E9%80%BB%E8%BE%91%E6%8B%86%E8%A7%A3/1774357870598.png">
@@ -71,7 +71,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"momoeqwq.github.io","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":2,"color":"#3f96a8","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"momoeqwq.github.io","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":["home"]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":2,"color":"#3f96a8","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -211,7 +211,7 @@
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="Portfolio"></span>
+            <span id="subtitle">Portfolio</span>
           
         </div>
 
@@ -305,7 +305,7 @@
   align-items: center;
   gap: 0.42rem;
   padding: 0.54rem 1.2rem;
-  border-radius: 10px;
+  border-radius: var(--mm-r-sm, 8px);
   font-size: 0.88rem;
   font-weight: 600;
   color: #f4f7fa !important;
@@ -318,9 +318,9 @@
 }
 
 .pf-btn-primary:hover {
-  background: var(--mm-amber, #c87a38);
+  filter: brightness(1.1);
   color: #101216 !important;
-  box-shadow: 0 8px 22px rgba(200, 122, 56, 0.28);
+  box-shadow: var(--mm-card-shadow-hover, 0 14px 32px rgba(22, 30, 40, 0.1));
 }
 
 .pf-btn-ghost {
@@ -328,7 +328,7 @@
   align-items: center;
   gap: 0.35rem;
   padding: 0.52rem 1rem;
-  border-radius: 10px;
+  border-radius: var(--mm-r-sm, 8px);
   font-size: 0.86rem;
   font-weight: 500;
   color: var(--text-color) !important;
@@ -397,7 +397,7 @@
   width: 3px;
   height: 1rem;
   border-radius: 2px;
-  background: linear-gradient(180deg, var(--mm-accent, #2a566b) 0%, var(--mm-amber, #c87a38) 100%);
+  background: var(--mm-accent, #2a566b);
   flex-shrink: 0;
 }
 
@@ -432,7 +432,7 @@
   gap: 1.65rem;
   margin-bottom: 1.75rem;
   padding: 1.45rem 1.55rem;
-  border-radius: 16px;
+  border-radius: var(--mm-r-md, 12px);
   background: var(--mm-glass-card, rgba(244, 247, 250, 0.72));
   border: 1px solid var(--mm-glass-hairline, rgba(30, 36, 44, 0.09));
   box-shadow: var(--mm-card-shadow, 0 4px 18px rgba(0, 0, 0, 0.05));
@@ -474,7 +474,7 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   background: #101216;
-  border-radius: 12px;
+  border-radius: var(--mm-r-sm, 8px);
   overflow: hidden;
   border: 1px solid var(--mm-glass-hairline, rgba(0, 0, 0, 0.08));
   box-shadow: 0 8px 22px rgba(16, 20, 26, 0.16);
@@ -604,7 +604,7 @@
   align-items: center;
   gap: 0.32rem;
   padding: 0.36rem 0.92rem;
-  border-radius: 9px;
+  border-radius: var(--mm-r-sm, 8px);
   font-size: 0.84rem;
   font-weight: 600;
   color: var(--mm-accent, #2a566b);
@@ -616,7 +616,7 @@
 .pf-links a:hover {
   background: var(--mm-accent-soft, rgba(42, 86, 107, 0.12));
   border-color: var(--mm-accent, #2a566b);
-  color: var(--mm-amber, #c87a38);
+  color: var(--mm-accent, #2a566b);
   transform: translateY(-1px);
 }
 
@@ -851,21 +851,6 @@
 <script  src="/js/events.js" ></script>
 <script  src="/js/plugins.js" ></script>
 
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
 
 
 

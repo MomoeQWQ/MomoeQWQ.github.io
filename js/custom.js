@@ -245,26 +245,24 @@
     if (!board || board.querySelector(".mm-board-strip")) return;
 
     var path = window.location.pathname.replace(/index\.html$/, "");
-    var moduleLabel = "ENTRY · LOG";
-    var rightTag = "WARWICK · GAMES ENG";
+    var moduleLabel = "POST";
 
     if (path === "/" || path.indexOf("/page/") === 0) {
-      moduleLabel = "HOME · OVERVIEW";
+      moduleLabel = "INDEX";
     } else if (path.indexOf("/portfolio") === 0) {
-      moduleLabel = "PORTFOLIO · WORKS";
-      rightTag = "2027 INTERNSHIP · C++ / UE5 / UNITY";
+      moduleLabel = "PORTFOLIO";
     } else if (path.indexOf("/archives") === 0) {
-      moduleLabel = "ARCHIVES · TIMELINE";
+      moduleLabel = "ARCHIVE";
     } else if (path.indexOf("/categories") === 0) {
-      moduleLabel = "CATEGORIES · INDEX";
+      moduleLabel = "CATEGORIES";
     } else if (path.indexOf("/tags") === 0) {
-      moduleLabel = "TAGS · TAXONOMY";
+      moduleLabel = "TAGS";
     } else if (path.indexOf("/about") === 0) {
-      moduleLabel = "PROFILE · ABOUT";
+      moduleLabel = "ABOUT";
     } else if (document.querySelector(".post-content")) {
       moduleLabel = document.getElementById("hexo-blog-encrypt")
-        ? "POST · PROTECTED"
-        : "POST · ARTICLE";
+        ? "POST · LOCKED"
+        : "POST";
     }
 
     var strip = document.createElement("div");
@@ -273,13 +271,8 @@
     strip.innerHTML =
       '<span class="mm-board-strip-l">' +
       '<span class="mm-board-strip-pip"></span>' +
-      '<span>SYS <span class="mm-board-strip-amber">//</span> ' +
+      '<span>MOMOE <span class="mm-board-strip-amber">/</span> ' +
       moduleLabel +
-      "</span>" +
-      "</span>" +
-      '<span class="mm-board-strip-r">' +
-      "<span>" +
-      rightTag +
       "</span>" +
       "</span>";
 
@@ -312,7 +305,7 @@
     actions.className = "mm-hero-actions";
     actions.innerHTML =
       '<a class="mm-hero-btn mm-hero-btn--primary mm-magnetic" href="/portfolio/">' +
-      '<span>作品集 Portfolio</span><span class="mm-arrow" aria-hidden="true">→</span>' +
+      '<span>查看作品集</span><span class="mm-arrow" aria-hidden="true">→</span>' +
       "</a>" +
       '<a class="mm-hero-btn mm-hero-btn--ghost mm-magnetic" href="/portfolio/resume.pdf" target="_blank" rel="noopener">' +
       "<span>简历 PDF</span>" +
@@ -842,8 +835,13 @@
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            entry.target.classList.add("mm-revealed");
-            observer.unobserve(entry.target);
+            var el = entry.target;
+            el.classList.add("mm-revealed");
+            observer.unobserve(el);
+            /* Drop the stagger delay once shown, so hover transitions are not delayed too */
+            setTimeout(function () {
+              el.style.transitionDelay = "";
+            }, 600);
           }
         });
       },
