@@ -31,7 +31,7 @@
   --mm-code-bg: #eef2f6;
   --mm-code-header: rgba(42, 86, 107, 0.06);
 
-  --mm-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, "SFMono-Regular", monospace;
+  --mm-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", "Fira Code", Menlo, Consolas, monospace;
   --mm-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* One radius scale for the whole site: panels / cards / buttons & inputs.
@@ -1741,17 +1741,23 @@ body.mm-is-home .banner-text {
   border-bottom: 1px solid var(--line-color);
 }
 
-.toc-link {
-  transition: color 0.2s ease, padding-left 0.2s ease;
+/* Fluid configures tocbot with its own class names (tocbot-link /
+   tocbot-active-link), so style those rather than tocbot's defaults. */
+#toc .tocbot-link {
+  transition: color 0.2s ease;
 }
 
-.toc-link.is-active-link {
-  color: var(--mm-accent) !important;
+#toc .tocbot-link:hover {
+  color: var(--mm-accent);
+}
+
+#toc .tocbot-active-link {
+  color: var(--mm-accent);
   font-weight: 600;
 }
 
-.toc-link.is-active-link::before {
-  background-color: var(--mm-amber) !important;
+#toc .toc-list-item::before {
+  background: var(--mm-amber);
 }
 
 /* License / Copyright Dossier Box */
@@ -2446,4 +2452,35 @@ footer .footer-inner {
     text-overflow: clip;
     text-align: right;
   }
+}
+
+/* Hover colour follow-ups: links use a deeper/lighter accent (set in
+   _config.fluid.yml), so the bar over the banner and card excerpts need
+   their own readable hover colour. */
+#navbar:not(.top-nav-collapse):not(.navbar-col-show) .nav-item .nav-link:hover {
+  color: #fff;
+}
+
+.index-card .index-excerpt:hover {
+  color: var(--post-text-color);
+}
+
+.markdown-body a:not(.headerlink):not(.fancybox):hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+/* Short viewports: the scroll-down strip is a 6rem-tall click target that sat
+   on top of the hero buttons. Only the arrow itself stays clickable, and the
+   hero text (with its buttons) is layered above it. */
+.scroll-down-bar {
+  pointer-events: none;
+}
+
+.scroll-down-bar i.iconfont {
+  pointer-events: auto;
+}
+
+#banner .banner-text {
+  z-index: 3;
 }
