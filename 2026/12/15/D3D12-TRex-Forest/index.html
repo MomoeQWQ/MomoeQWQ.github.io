@@ -1,0 +1,730 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/personal_avatar.jpg">
+  <link rel="icon" href="/img/favicon.svg">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#1b212a">
+  <meta name="author" content="Momoe">
+  <meta name="keywords" content="游戏策划, 系统策划, 游戏开发, 作品集">
+  
+    <meta name="description" content="图形学课程作业：用 C++ 和 Direct3D 12 写的第一人称小游戏，一片树林、三千丛草和两只会追人的霸王龙。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="用 D3D12 写一个恐龙森林小游戏">
+<meta property="og:url" content="https://momoeqwq.github.io/2026/12/15/D3D12-TRex-Forest/index.html">
+<meta property="og:site_name" content="MomoeQWQ&#39;s Blog">
+<meta property="og:description" content="图形学课程作业：用 C++ 和 Direct3D 12 写的第一人称小游戏，一片树林、三千丛草和两只会追人的霸王龙。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://momoeqwq.github.io/2026/12/15/D3D12-TRex-Forest/trex-close.jpg">
+<meta property="og:image" content="https://momoeqwq.github.io/2026/12/15/D3D12-TRex-Forest/forest.jpg">
+<meta property="og:image" content="https://momoeqwq.github.io/2026/12/15/D3D12-TRex-Forest/grass.jpg">
+<meta property="og:image" content="https://momoeqwq.github.io/2026/12/15/D3D12-TRex-Forest/normal-off.jpg">
+<meta property="og:image" content="https://momoeqwq.github.io/2026/12/15/D3D12-TRex-Forest/normal-on.jpg">
+<meta property="og:image" content="https://momoeqwq.github.io/2026/12/15/D3D12-TRex-Forest/overview.jpg">
+<meta property="og:image" content="https://momoeqwq.github.io/2026/12/15/D3D12-TRex-Forest/trex.jpg">
+<meta property="og:image" content="https://momoeqwq.github.io/2026/12/15/D3D12-TRex-Forest/collision.jpg">
+<meta property="article:published_time" content="2026-12-15T15:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-15T14:29:11.794Z">
+<meta property="article:author" content="Momoe">
+<meta property="article:tag" content="图形学">
+<meta property="article:tag" content="C++">
+<meta property="article:tag" content="demo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://momoeqwq.github.io/2026/12/15/D3D12-TRex-Forest/trex-close.jpg">
+  
+  
+  
+  <title>用 D3D12 写一个恐龙森林小游戏 - MomoeQWQ&#39;s Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/custom.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"momoeqwq.github.io","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":["home"]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":2,"color":"#3f96a8","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 56vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Momoe.</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/portfolio/" target="_self">
+                <i class="iconfont icon-briefcase"></i>
+                <span>作品集</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/banners/01-exusiai-night.webp') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.35)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle">用 D3D12 写一个恐龙森林小游戏</span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-15 15:00" pubdate>
+          2026年12月15日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          1k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          3 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">用 D3D12 写一个恐龙森林小游戏</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>这是硕士图形学课的作业，用 C++ 和 Direct3D 12 写的第一人称小游戏：一片树林里有两只霸王龙，靠近会被追着咬，把它们都打倒就赢。</p>
+<p>基础框架、模型和模型加载器由课程提供，下面主要记录在这之上做的部分。源码在 <a target="_blank" rel="noopener" href="https://github.com/MomoeQWQ/Assignment_CG">GitHub</a>。</p>
+<p><img src="/2026/12/15/D3D12-TRex-Forest/trex-close.jpg" srcset="/img/loading.gif" lazyload alt="走进攻击范围之后"></p>
+<h2 id="1-场景"><a href="#1-场景" class="headerlink" title="1.场景"></a>1.场景</h2><p>场景内容写在 <code>level.txt</code> 里，改文本就能换关卡，不用重新编译。目前支持五种条目：单个静态物体、霸王龙、玩家出生点、树林和草地。树林和草地只写数量、范围和缩放区间，由程序用固定的随机种子撒点，所以每次打开都是同一片林子。</p>
+<p><img src="/2026/12/15/D3D12-TRex-Forest/forest.jpg" srcset="/img/loading.gif" lazyload alt="树林"></p>
+<p>树和草都用实例化绘制：同一个模型的所有世界矩阵放进一个实例缓冲，一次 draw call 画完。运行时按 I 可以切换成逐棵绘制，对比数据放在第 5 节。</p>
+<p>草有 3000 丛，贴图的透明部分在像素着色器里用 <code>clip</code> 丢掉。风吹的效果在顶点着色器里做，用正弦函数让顶点左右偏移，偏移量乘上顶点高度，所以草根不动、草尖摆得最多。</p>
+<p><img src="/2026/12/15/D3D12-TRex-Forest/grass.jpg" srcset="/img/loading.gif" lazyload alt="草"></p>
+<h2 id="2-光照"><a href="#2-光照" class="headerlink" title="2.光照"></a>2.光照</h2><p>光照是 Blinn-Phong，地面和霸王龙用了法线贴图。按 N 可以开关，下面是同一块地面的对比。</p>
+<p>关闭法线贴图，高光是糊在地上的一整片：</p>
+<p><img src="/2026/12/15/D3D12-TRex-Forest/normal-off.jpg" srcset="/img/loading.gif" lazyload alt="法线贴图关闭"></p>
+<p>打开之后，高光会被草叶的起伏打散：</p>
+<p><img src="/2026/12/15/D3D12-TRex-Forest/normal-on.jpg" srcset="/img/loading.gif" lazyload alt="法线贴图开启"></p>
+<p>远处加了一层指数平方的距离雾，树林边缘会慢慢融进天空，不会突然断掉。</p>
+<p><img src="/2026/12/15/D3D12-TRex-Forest/overview.jpg" srcset="/img/loading.gif" lazyload alt="距离雾"></p>
+<h2 id="3-霸王龙"><a href="#3-霸王龙" class="headerlink" title="3.霸王龙"></a>3.霸王龙</h2><p>霸王龙是骨骼动画，行为由一个五状态的状态机控制，每个状态对应一段动画：</p>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>进入条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>待机</td>
+<td>初始状态，或者追击时玩家跑到 30 以外</td>
+</tr>
+<tr>
+<td>咆哮</td>
+<td>待机时玩家走进 20 以内</td>
+</tr>
+<tr>
+<td>追击</td>
+<td>咆哮播完，或者攻击播完后玩家已经跑开</td>
+</tr>
+<tr>
+<td>攻击</td>
+<td>玩家进入 4 以内</td>
+</tr>
+<tr>
+<td>死亡</td>
+<td>被打中三次</td>
+</tr>
+</tbody></table>
+<p>发现距离是 20，放弃距离是 30，中间留了一段差值，玩家在边界附近来回走时，它不会在待机和追击之间反复切换。</p>
+<p>攻击从动画播到一半才开始判定，之后玩家还在 4 以内就会扣 20 点血并被推开，每次攻击最多命中一次。前半段没有伤害，留给玩家往后退。</p>
+<p><img src="/2026/12/15/D3D12-TRex-Forest/trex.jpg" srcset="/img/loading.gif" lazyload alt="追击"></p>
+<h2 id="4-碰撞"><a href="#4-碰撞" class="headerlink" title="4.碰撞"></a>4.碰撞</h2><p>玩家和树之间用 AABB 检测。如果直接用整棵树的包围盒，树冠会把盒子撑得很大，人离树干还有好几步就被挡住。所以只取模型底部 30% 高度的顶点来算盒子，基本贴合树干。</p>
+<p>撞上之后沿重叠较小的那个轴把玩家推出去，这样贴着树走会滑过去，不会卡住。按 B 可以显示碰撞盒：</p>
+<p><img src="/2026/12/15/D3D12-TRex-Forest/collision.jpg" srcset="/img/loading.gif" lazyload alt="碰撞盒调试视图"></p>
+<h2 id="5-性能"><a href="#5-性能" class="headerlink" title="5.性能"></a>5.性能</h2><p>测试环境是 Core Ultra 7 270K Plus 和 RTX 5070 Ti，Release 版本，800×600，关闭垂直同步。</p>
+<p>实例化开关对比，数值是每帧耗时：</p>
+<table>
+<thead>
+<tr>
+<th>树的数量</th>
+<th>开启</th>
+<th>关闭</th>
+<th>提升</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>100</td>
+<td>0.27 ms</td>
+<td>0.32 ms</td>
+<td>1.2 倍</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>0.30 ms</td>
+<td>0.73 ms</td>
+<td>2.4 倍</td>
+</tr>
+<tr>
+<td>5000</td>
+<td>0.95 ms</td>
+<td>2.60 ms</td>
+<td>2.7 倍</td>
+</tr>
+</tbody></table>
+<p>逐棵绘制时，每多一棵树大约多花 0.46 微秒，也就是一次 draw call 加一次常量缓冲更新的开销。树少的时候差别不大，数量上去之后实例化才明显划算。</p>
+<p>法线贴图几乎不花时间：开启 0.29 ms，关闭 0.28 ms，在测量误差以内。</p>
+<p>另外在六个位置和视角下测了帧耗时，结果都在 0.29 到 0.31 ms 之间，只看天空也没有变快。原因是没有做视锥剔除，镜头外的物体照样提交给 GPU。</p>
+<h2 id="6-还没做的"><a href="#6-还没做的" class="headerlink" title="6.还没做的"></a>6.还没做的</h2><ul>
+<li>视锥剔除，这是下一步最该做的优化。</li>
+<li>阴影。现在只有一盏方向光，树看起来有点飘。</li>
+<li>霸王龙和树之间的碰撞，目前它会直接穿过树。</li>
+<li>动画之间的过渡，现在切换状态时动作是瞬间变的。</li>
+</ul>
+<h2 id="素材来源"><a href="#素材来源" class="headerlink" title="素材来源"></a>素材来源</h2><p>模型、<code>GEMLoader.h</code> 和 <code>stb_image.h</code> 由课程提供；天空贴图来自 ambientCG（CC0）；草和地面的贴图来自 OpenGameArt。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/" class="print-no-link">#图形学</a>
+      
+        <a href="/tags/C/" class="print-no-link">#C++</a>
+      
+        <a href="/tags/demo/" class="print-no-link">#demo</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>用 D3D12 写一个恐龙森林小游戏</div>
+      <div>https://momoeqwq.github.io/2026/12/15/D3D12-TRex-Forest/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Momoe</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月15日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/12/07/%E8%8B%B1%E5%9B%BD%E7%95%99%E5%AD%A6%E5%89%8D%E4%B8%A4%E4%B8%AA%E6%9C%88%E6%80%BB%E7%BB%93/" title="英国留学阶段总结">
+                        <span class="hidden-mobile">英国留学阶段总结</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <div class="mm-footer-bar"> <div class="mm-footer-left"> <span class="mm-footer-dot" aria-hidden="true"></span> <span>© 2026 Momoe</span> <span class="mm-footer-sep">//</span> <span>Games Engineering &amp; Design</span> </div> <div class="mm-footer-right"> <span>Warwick, UK</span> <span class="mm-footer-sep">·</span> <a href="https://hexo.io" target="_blank" rel="nofollow noopener">Hexo</a> <span class="mm-footer-sep">/</span> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener">Fluid</a> </div> </div> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+  
+<script src="/js/custom.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

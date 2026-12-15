@@ -3,6 +3,29 @@
   
   
   
+  <entry>
+    <title>用 D3D12 写一个恐龙森林小游戏</title>
+    <link href="/2026/12/15/D3D12-TRex-Forest/"/>
+    <url>/2026/12/15/D3D12-TRex-Forest/</url>
+    
+    <content type="html"><![CDATA[<p>这是硕士图形学课的作业，用 C++ 和 Direct3D 12 写的第一人称小游戏：一片树林里有两只霸王龙，靠近会被追着咬，把它们都打倒就赢。</p><p>基础框架、模型和模型加载器由课程提供，下面主要记录在这之上做的部分。源码在 <a href="https://github.com/MomoeQWQ/Assignment_CG">GitHub</a>。</p><p><img src="/2026/12/15/D3D12-TRex-Forest/trex-close.jpg" alt="走进攻击范围之后"></p><h2 id="1-场景"><a href="#1-场景" class="headerlink" title="1.场景"></a>1.场景</h2><p>场景内容写在 <code>level.txt</code> 里，改文本就能换关卡，不用重新编译。目前支持五种条目：单个静态物体、霸王龙、玩家出生点、树林和草地。树林和草地只写数量、范围和缩放区间，由程序用固定的随机种子撒点，所以每次打开都是同一片林子。</p><p><img src="/2026/12/15/D3D12-TRex-Forest/forest.jpg" alt="树林"></p><p>树和草都用实例化绘制：同一个模型的所有世界矩阵放进一个实例缓冲，一次 draw call 画完。运行时按 I 可以切换成逐棵绘制，对比数据放在第 5 节。</p><p>草有 3000 丛，贴图的透明部分在像素着色器里用 <code>clip</code> 丢掉。风吹的效果在顶点着色器里做，用正弦函数让顶点左右偏移，偏移量乘上顶点高度，所以草根不动、草尖摆得最多。</p><p><img src="/2026/12/15/D3D12-TRex-Forest/grass.jpg" alt="草"></p><h2 id="2-光照"><a href="#2-光照" class="headerlink" title="2.光照"></a>2.光照</h2><p>光照是 Blinn-Phong，地面和霸王龙用了法线贴图。按 N 可以开关，下面是同一块地面的对比。</p><p>关闭法线贴图，高光是糊在地上的一整片：</p><p><img src="/2026/12/15/D3D12-TRex-Forest/normal-off.jpg" alt="法线贴图关闭"></p><p>打开之后，高光会被草叶的起伏打散：</p><p><img src="/2026/12/15/D3D12-TRex-Forest/normal-on.jpg" alt="法线贴图开启"></p><p>远处加了一层指数平方的距离雾，树林边缘会慢慢融进天空，不会突然断掉。</p><p><img src="/2026/12/15/D3D12-TRex-Forest/overview.jpg" alt="距离雾"></p><h2 id="3-霸王龙"><a href="#3-霸王龙" class="headerlink" title="3.霸王龙"></a>3.霸王龙</h2><p>霸王龙是骨骼动画，行为由一个五状态的状态机控制，每个状态对应一段动画：</p><table><thead><tr><th>状态</th><th>进入条件</th></tr></thead><tbody><tr><td>待机</td><td>初始状态，或者追击时玩家跑到 30 以外</td></tr><tr><td>咆哮</td><td>待机时玩家走进 20 以内</td></tr><tr><td>追击</td><td>咆哮播完，或者攻击播完后玩家已经跑开</td></tr><tr><td>攻击</td><td>玩家进入 4 以内</td></tr><tr><td>死亡</td><td>被打中三次</td></tr></tbody></table><p>发现距离是 20，放弃距离是 30，中间留了一段差值，玩家在边界附近来回走时，它不会在待机和追击之间反复切换。</p><p>攻击从动画播到一半才开始判定，之后玩家还在 4 以内就会扣 20 点血并被推开，每次攻击最多命中一次。前半段没有伤害，留给玩家往后退。</p><p><img src="/2026/12/15/D3D12-TRex-Forest/trex.jpg" alt="追击"></p><h2 id="4-碰撞"><a href="#4-碰撞" class="headerlink" title="4.碰撞"></a>4.碰撞</h2><p>玩家和树之间用 AABB 检测。如果直接用整棵树的包围盒，树冠会把盒子撑得很大，人离树干还有好几步就被挡住。所以只取模型底部 30% 高度的顶点来算盒子，基本贴合树干。</p><p>撞上之后沿重叠较小的那个轴把玩家推出去，这样贴着树走会滑过去，不会卡住。按 B 可以显示碰撞盒：</p><p><img src="/2026/12/15/D3D12-TRex-Forest/collision.jpg" alt="碰撞盒调试视图"></p><h2 id="5-性能"><a href="#5-性能" class="headerlink" title="5.性能"></a>5.性能</h2><p>测试环境是 Core Ultra 7 270K Plus 和 RTX 5070 Ti，Release 版本，800×600，关闭垂直同步。</p><p>实例化开关对比，数值是每帧耗时：</p><table><thead><tr><th>树的数量</th><th>开启</th><th>关闭</th><th>提升</th></tr></thead><tbody><tr><td>100</td><td>0.27 ms</td><td>0.32 ms</td><td>1.2 倍</td></tr><tr><td>1000</td><td>0.30 ms</td><td>0.73 ms</td><td>2.4 倍</td></tr><tr><td>5000</td><td>0.95 ms</td><td>2.60 ms</td><td>2.7 倍</td></tr></tbody></table><p>逐棵绘制时，每多一棵树大约多花 0.46 微秒，也就是一次 draw call 加一次常量缓冲更新的开销。树少的时候差别不大，数量上去之后实例化才明显划算。</p><p>法线贴图几乎不花时间：开启 0.29 ms，关闭 0.28 ms，在测量误差以内。</p><p>另外在六个位置和视角下测了帧耗时，结果都在 0.29 到 0.31 ms 之间，只看天空也没有变快。原因是没有做视锥剔除，镜头外的物体照样提交给 GPU。</p><h2 id="6-还没做的"><a href="#6-还没做的" class="headerlink" title="6.还没做的"></a>6.还没做的</h2><ul><li>视锥剔除，这是下一步最该做的优化。</li><li>阴影。现在只有一盏方向光，树看起来有点飘。</li><li>霸王龙和树之间的碰撞，目前它会直接穿过树。</li><li>动画之间的过渡，现在切换状态时动作是瞬间变的。</li></ul><h2 id="素材来源"><a href="#素材来源" class="headerlink" title="素材来源"></a>素材来源</h2><p>模型、<code>GEMLoader.h</code> 和 <code>stb_image.h</code> 由课程提供；天空贴图来自 ambientCG（CC0）；草和地面的贴图来自 OpenGameArt。</p>]]></content>
+    
+    
+    
+    <tags>
+      
+      <tag>图形学</tag>
+      
+      <tag>C++</tag>
+      
+      <tag>demo</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
   
   
   <entry>
@@ -102,9 +125,9 @@
     
     <tags>
       
-      <tag>UE5</tag>
-      
       <tag>demo</tag>
+      
+      <tag>UE5</tag>
       
     </tags>
     

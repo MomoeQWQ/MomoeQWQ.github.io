@@ -19,16 +19,16 @@
   <meta name="author" content="Momoe">
   <meta name="keywords" content="游戏策划, 系统策划, 游戏开发, 作品集">
   
-    <meta name="description" content="Momoe 的作品集：无引擎 C++ 地牢动作游戏 Dungeon Adventure、UE5 战斗玩法 demo、Unity AVG 卡牌 demo，以及《守望先锋》猎空技能组拆解。">
+    <meta name="description" content="Momoe 的作品集：无引擎 C++ 地牢动作游戏 Dungeon Adventure、UE5 战斗玩法 demo、Unity AVG 卡牌 demo、Direct3D 12 恐龙森林，以及《守望先锋》猎空技能组拆解。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="作品集">
 <meta property="og:url" content="https://momoeqwq.github.io/portfolio/index.html">
 <meta property="og:site_name" content="MomoeQWQ&#39;s Blog">
-<meta property="og:description" content="Momoe 的作品集：无引擎 C++ 地牢动作游戏 Dungeon Adventure、UE5 战斗玩法 demo、Unity AVG 卡牌 demo，以及《守望先锋》猎空技能组拆解。">
+<meta property="og:description" content="Momoe 的作品集：无引擎 C++ 地牢动作游戏 Dungeon Adventure、UE5 战斗玩法 demo、Unity AVG 卡牌 demo、Direct3D 12 恐龙森林，以及《守望先锋》猎空技能组拆解。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://momoeqwq.github.io/portfolio/dungeon-adventure-poster.jpg">
 <meta property="article:published_time" content="2026-11-13T14:10:00.000Z">
-<meta property="article:modified_time" content="2026-12-11T23:41:07.777Z">
+<meta property="article:modified_time" content="2026-12-15T14:29:57.330Z">
 <meta property="article:author" content="Momoe">
 <meta property="article:tag" content="游戏策划, 系统策划, 游戏开发, 作品集">
 <meta name="twitter:card" content="summary_large_image">
@@ -658,7 +658,8 @@
   <a href="#dungeon-adventure"><b>01</b> Dungeon Adventure</a>
   <a href="#ue5-act-demo"><b>02</b> UE5 战斗玩法 demo</a>
   <a href="#unity-avg-card"><b>03</b> AVG + 策略卡牌 demo</a>
-  <a href="#ow-tracer"><b>04</b> 猎空技能拆解案</a>
+  <a href="#trex-forest"><b>04</b> D3D12 恐龙森林</a>
+  <a href="#ow-tracer"><b>05</b> 猎空技能拆解案</a>
 </nav>
 
 <div class="pf-section">
@@ -743,18 +744,47 @@
   </div>
 </div>
 
+<div class="pf-item pf-item--alt" id="trex-forest">
+  <div class="pf-media"><a href="/2026/12/15/D3D12-TRex-Forest/"><div class="pf-frame pf-frame-43 pf-frame--tilt"><img src="/portfolio/trex-forest-poster.jpg" srcset="/img/loading.gif" lazyload alt="恐龙森林游戏画面：近处的霸王龙" width="782" height="529" loading="lazy"></div></a></div>
+  <div class="pf-body">
+    <div class="pf-head-row">
+      <p class="pf-title">D3D12 恐龙森林</p>
+      <span class="pf-index">04</span>
+    </div>
+    <div class="pf-meta">
+      <span>C++ / Direct3D 12 第一人称小游戏</span>
+      <span class="pf-meta-sep">·</span>
+      <span>华威硕士课程项目</span>
+      <span class="pf-meta-sep">·</span>
+      <span>2026.12</span>
+    </div>
+    <div class="mm-metrics-strip">
+      <div class="mm-metric-cell"><span class="mm-metric-val">0.95 ms</span><span class="mm-metric-label">5000 棵树帧耗时</span></div>
+      <div class="mm-metric-cell"><span class="mm-metric-val mm-metric-val--amber">2.7 倍</span><span class="mm-metric-label">实例化提速</span></div>
+      <div class="mm-metric-cell"><span class="mm-metric-val">3000 丛</span><span class="mm-metric-label">风吹草地</span></div>
+    </div>
+    <ul>
+      <li>在课程提供的基础框架上，实现实例化树林与草地、法线贴图、Blinn-Phong 光照、距离雾和顶点着色器风吹草动。</li>
+      <li>霸王龙使用骨骼动画，由待机、咆哮、追击、攻击、死亡五个状态驱动；发现与放弃追击的距离分开设置，攻击在动画中段结算伤害，留出闪避时间。</li>
+      <li>关卡由文本文件配置；碰撞盒只取树干部分，可在运行时切换显示。</li>
+    </ul>
+    <p class="pf-tags"><span>C++</span><span>Direct3D 12</span><span>HLSL</span><span>骨骼动画</span></p>
+    <p class="pf-links"><a href="https://github.com/MomoeQWQ/Assignment_CG" target="_blank" rel="noopener">GitHub 仓库</a><a href="/2026/12/15/D3D12-TRex-Forest/">开发笔记</a></p>
+  </div>
+</div>
+
 <div class="pf-section">
   <span class="pf-section-mark" aria-hidden="true"></span>
   <span class="pf-section-cn">系统与战斗拆解</span>
   <span class="pf-section-en">Design Teardown</span>
 </div>
 
-<div class="pf-item pf-item--alt" id="ow-tracer">
+<div class="pf-item" id="ow-tracer">
   <div class="pf-media"><a href="/2026/03/18/OW_tracer_Dismantling_Case/"><div class="pf-frame pf-frame--tilt"><img src="/img/守望先锋“猎空”（Tracer）技能技能组设计与底层逻辑拆解/1774357870598.png" srcset="/img/loading.gif" lazyload alt="守望先锋 猎空"></div></a></div>
   <div class="pf-body">
     <div class="pf-head-row">
       <p class="pf-title">《守望先锋》“猎空”技能组设计与底层逻辑拆解</p>
-      <span class="pf-index">04</span>
+      <span class="pf-index">05</span>
     </div>
     <div class="pf-meta">
       <span>战斗策划拆解案</span>
