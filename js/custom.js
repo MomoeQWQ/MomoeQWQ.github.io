@@ -129,6 +129,22 @@
 
   var FEATURED_PROJECTS = [
     {
+      title: "《烟雨渡》",
+      subtitle: "UE5 机关伞 ARPG 战斗 demo · 个人项目，AI 辅助开发 · 2026.12",
+      badge: "UE5 Demo",
+      poster: "/portfolio/yanyudu-poster.jpg",
+      desc: "整套技能围绕“伞是否在手”设计：投出去、突进接回来、再投出去。每种敌人对应一项技能，数值可在游戏里实时调。",
+      metrics: [
+        { val: "5 + 2", label: "五段普攻与两种派生", amber: false },
+        { val: "4 + 2", label: "四种小怪与两场 BOSS", amber: true },
+        { val: "1 周", label: "做出可通关流程", amber: false }
+      ],
+      tags: ["UE5", "战斗设计", "敌人设计", "数值调优"],
+      detailUrl: "/portfolio/#yanyudu",
+      extUrl: "https://www.bilibili.com/video/BV1qHUCzoEqP/",
+      extLabel: "B 站视频"
+    },
+    {
       title: "Dungeon Adventure",
       subtitle: "C++ 无引擎俯视角地牢动作游戏 · 华威大学课程项目 · 2026.10 – 2026.11",
       badge: "C++ Demo",
@@ -141,7 +157,8 @@
       ],
       tags: ["C++", "DirectX 11", "空间划分", "分层架构"],
       detailUrl: "/portfolio/#dungeon-adventure",
-      repoUrl: "https://github.com/MomoeQWQ/Dungeon-Adventure"
+      extUrl: "https://github.com/MomoeQWQ/Dungeon-Adventure",
+      extLabel: "GitHub"
     }
   ];
 
@@ -561,8 +578,10 @@
         p.detailUrl +
         '">演示与详情 →</a>' +
         '<a class="mm-featured-link" href="' +
-        p.repoUrl +
-        '" target="_blank" rel="noopener">GitHub ↗</a>' +
+        p.extUrl +
+        '" target="_blank" rel="noopener">' +
+        p.extLabel +
+        ' ↗</a>' +
         "</div>" +
         "</div>" +
         "</div>"
@@ -1027,6 +1046,24 @@
     draw();
   }
 
+  /* Portfolio video cover: load the player only when the cover is clicked */
+  function initVideoCovers() {
+    document.querySelectorAll(".pf-cover[data-player]").forEach(function (cover) {
+      cover.addEventListener("click", function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        var frame = document.createElement("iframe");
+        frame.src = cover.getAttribute("data-player");
+        frame.title = cover.getAttribute("data-title") || "";
+        frame.allow = "autoplay; fullscreen";
+        frame.allowFullscreen = true;
+        frame.setAttribute("scrolling", "no");
+        cover.replaceWith(frame);
+        frame.focus();
+      });
+    });
+  }
+
   function boot() {
     initNavHighlights();
     initIndustrialChrome();
@@ -1042,6 +1079,7 @@
     initReadProgress();
     initCatBackToTop();
     initBannerAmbient();
+    initVideoCovers();
   }
 
   if (document.readyState === "loading") {

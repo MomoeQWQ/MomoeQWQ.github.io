@@ -2484,3 +2484,8 @@ footer .footer-inner {
 #banner .banner-text {
   z-index: 3;
 }
+
+/* Home page can show more than one featured project */
+.mm-featured-card + .mm-featured-card {
+  margin-top: 1.12rem;
+}
