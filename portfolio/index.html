@@ -28,7 +28,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://momoeqwq.github.io/portfolio/yanyudu-title.jpg">
 <meta property="article:published_time" content="2026-11-13T14:10:00.000Z">
-<meta property="article:modified_time" content="2026-12-22T17:48:51.767Z">
+<meta property="article:modified_time" content="2026-12-23T11:37:35.357Z">
 <meta property="article:author" content="Momoe">
 <meta property="article:tag" content="游戏策划, 系统策划, 游戏开发, 作品集">
 <meta name="twitter:card" content="summary_large_image">
@@ -94,7 +94,7 @@
   <header>
     
 
-<div class="header-inner" style="height: 52vh;">
+<div class="header-inner" style="height: 42vh;">
   <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
   <div class="container">
     <a class="navbar-brand" href="/">
@@ -117,7 +117,7 @@
           
             <li class="nav-item">
               <a class="nav-link" href="/" target="_self">
-                <i class="iconfont icon-home-fill"></i>
+                
                 <span>首页</span>
               </a>
             </li>
@@ -129,7 +129,7 @@
           
             <li class="nav-item">
               <a class="nav-link" href="/portfolio/" target="_self">
-                <i class="iconfont icon-briefcase"></i>
+                
                 <span>作品集</span>
               </a>
             </li>
@@ -141,7 +141,7 @@
           
             <li class="nav-item">
               <a class="nav-link" href="/archives/" target="_self">
-                <i class="iconfont icon-archive-fill"></i>
+                
                 <span>归档</span>
               </a>
             </li>
@@ -153,7 +153,7 @@
           
             <li class="nav-item">
               <a class="nav-link" href="/categories/" target="_self">
-                <i class="iconfont icon-category-fill"></i>
+                
                 <span>分类</span>
               </a>
             </li>
@@ -165,7 +165,7 @@
           
             <li class="nav-item">
               <a class="nav-link" href="/tags/" target="_self">
-                <i class="iconfont icon-tags-fill"></i>
+                
                 <span>标签</span>
               </a>
             </li>
@@ -177,7 +177,7 @@
           
             <li class="nav-item">
               <a class="nav-link" href="/about/" target="_self">
-                <i class="iconfont icon-user-fill"></i>
+                
                 <span>关于</span>
               </a>
             </li>
@@ -205,21 +205,21 @@
 
   
 
-<div id="banner" class="banner" parallax=true
+<div id="banner" class="banner banner--page" parallax=true
      style="background: url('/img/banners/02-amiya-monitor.webp') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.34)">
-      <div class="banner-text text-center fade-in-up">
+      <div class="banner-text fade-in-up">
         <div class="h2">
           
-            <span id="subtitle">Portfolio</span>
+            <span id="subtitle">作品集</span>
           
         </div>
 
         
-      </div>
 
-      
+        
+      </div>
     </div>
   </div>
 </div>
@@ -240,543 +240,34 @@
                 
 
 <article class="page-content">
-  <style>
-.pf-wrap {
-  font-family: inherit;
-}
-
-/* Editorial Top Header */
-.pf-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.25rem 2rem;
-  padding-bottom: 1.4rem;
-  margin-bottom: 1.25rem;
-  border-bottom: 1px solid var(--line-color);
-}
-
-.pf-head-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--mm-accent, #2a566b);
-  margin-bottom: 0.45rem;
-}
-
-.pf-head-kicker::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--mm-amber, #c87a38);
-}
-
-.pf-head-title {
-  font-size: 1.55rem;
-  font-weight: 700;
-  color: var(--post-heading-color);
-  letter-spacing: 0.01em;
-  line-height: 1.3;
-  margin: 0 0 0.5rem;
-}
-
-.pf-head-desc {
-  color: var(--sec-text-color);
-  font-size: 0.94rem;
-  line-height: 1.72;
-  margin: 0;
-  max-width: 54ch;
-}
-
-.pf-head-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.65rem;
-}
-
-.pf-btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.42rem;
-  padding: 0.54rem 1.2rem;
-  border-radius: var(--mm-r-sm, 8px);
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: #f4f7fa !important;
-  background: var(--mm-accent, #2a566b);
-  border: 1px solid transparent;
-  box-shadow: 0 4px 14px rgba(42, 86, 107, 0.24);
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, box-shadow 0.22s ease;
-  white-space: nowrap;
-  will-change: transform;
-}
-
-.pf-btn-primary:hover {
-  filter: brightness(1.1);
-  box-shadow: var(--mm-card-shadow-hover, 0 14px 32px rgba(22, 30, 40, 0.1));
-}
-
-.pf-btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.52rem 1rem;
-  border-radius: var(--mm-r-sm, 8px);
-  font-size: 0.86rem;
-  font-weight: 500;
-  color: var(--text-color) !important;
-  background: var(--mm-glass-card, rgba(244, 247, 250, 0.72));
-  border: 1px solid var(--line-color);
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, color 0.22s ease, background-color 0.22s ease;
-  white-space: nowrap;
-}
-
-.pf-btn-ghost:hover {
-  border-color: var(--mm-accent, #2a566b);
-  color: var(--mm-accent, #2a566b) !important;
-  background: var(--mm-accent-soft, rgba(42, 86, 107, 0.1));
-  transform: translateY(-2px);
-}
-
-/* Quick-Jump Anchor Index Bar */
-.pf-jump {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.48rem;
-  margin: 0 0 2.2rem;
-}
-
-.pf-jump a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.38rem;
-  padding: 0.28rem 0.78rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--sec-text-color) !important;
-  background: var(--mm-glass-card, rgba(244, 247, 250, 0.72));
-  border: 1px solid var(--line-color);
-  transition: border-color 0.22s ease, color 0.22s ease, background-color 0.22s ease, transform 0.22s ease;
-}
-
-.pf-jump a b {
-  font-variant-numeric: tabular-nums;
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--mm-amber, #c87a38);
-}
-
-.pf-jump a:hover {
-  color: var(--mm-accent, #2a566b) !important;
-  border-color: var(--mm-accent, #2a566b);
-  background: var(--mm-accent-soft, rgba(42, 86, 107, 0.1));
-  transform: translateY(-1px);
-}
-
-/* Section Divider */
-.pf-section {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  margin: 2.6rem 0 1.45rem;
-}
-
-.pf-section:first-of-type {
-  margin-top: 0;
-}
-
-.pf-section-mark {
-  width: 3px;
-  height: 1rem;
-  border-radius: 2px;
-  background: var(--mm-accent, #2a566b);
-  flex-shrink: 0;
-}
-
-.pf-section-cn {
-  font-size: 1.05rem;
-  font-weight: 650;
-  color: var(--post-heading-color);
-  letter-spacing: 0.03em;
-}
-
-.pf-section-en {
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--sec-text-color);
-  opacity: 0.76;
-}
-
-.pf-section::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--line-color);
-}
-
-/* Showcase Cards — Alternating Desktop Rhythm */
-.pf-item {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.65rem;
-  margin-bottom: 1.75rem;
-  padding: 1.45rem 1.55rem;
-  border-radius: var(--mm-r-md, 12px);
-  background: var(--mm-glass-card, rgba(244, 247, 250, 0.72));
-  border: 1px solid var(--mm-glass-hairline, rgba(30, 36, 44, 0.09));
-  box-shadow: var(--mm-card-shadow, 0 4px 18px rgba(0, 0, 0, 0.05));
-  scroll-margin-top: 90px;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.28s ease, background-color 0.28s ease;
-}
-
-@media (min-width: 900px) {
-  .pf-item--alt {
-    flex-direction: row-reverse;
-  }
-}
-
-.pf-item:hover {
-  transform: translateY(-3px);
-  background: var(--mm-glass-card-hover, rgba(249, 250, 252, 0.92));
-  border-color: rgba(42, 86, 107, 0.3);
-  box-shadow: var(--mm-card-shadow-hover, 0 14px 32px rgba(0, 0, 0, 0.1));
-}
-
-[data-user-color-scheme="dark"] .pf-item:hover {
-  border-color: rgba(94, 194, 208, 0.34);
-}
-
-.pf-media {
-  flex: 1 1 350px;
-  min-width: 0;
-}
-
-.pf-body {
-  flex: 1 1 310px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.pf-frame {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #101216;
-  border-radius: var(--mm-r-sm, 8px);
-  overflow: hidden;
-  border: 1px solid var(--mm-glass-hairline, rgba(0, 0, 0, 0.08));
-  box-shadow: 0 8px 22px rgba(16, 20, 26, 0.16);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-}
-
-.pf-frame iframe,
-.pf-frame video,
-.pf-frame img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  margin: 0;
-}
-
-.pf-frame img {
-  object-fit: cover;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.pf-item:hover .pf-frame img {
-  transform: scale(1.04);
-}
-
-.pf-frame-43 {
-  aspect-ratio: 4 / 3;
-}
-
-.pf-head-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.28rem;
-}
-
-.pf-title {
-  font-size: 1.26rem;
-  font-weight: 700;
-  color: var(--post-heading-color);
-  letter-spacing: 0.01em;
-  margin: 0;
-  line-height: 1.35;
-}
-
-.pf-index {
-  font-size: 0.8rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.08em;
-  color: var(--mm-amber, #c87a38);
-  flex-shrink: 0;
-}
-
-.pf-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 0.5rem;
-  font-size: 0.84rem;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  color: var(--sec-text-color);
-  margin: 0 0 0.85rem;
-}
-
-.pf-meta-sep {
-  opacity: 0.45;
-}
-
-.pf-body ul {
-  list-style: none;
-  padding-left: 0;
-  margin: 0 0 1rem;
-  font-size: 0.92rem;
-  line-height: 1.72;
-  color: var(--post-text-color);
-}
-
-.pf-body li {
-  position: relative;
-  padding-left: 1.05rem;
-  margin-bottom: 0.36rem;
-}
-
-.pf-body li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.72em;
-  width: 6px;
-  height: 1.5px;
-  border-radius: 2px;
-  background: var(--mm-accent, #2a566b);
-  opacity: 0.72;
-}
-
-.pf-tags {
-  margin: auto 0 0.95rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.pf-tags span {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 500;
-  padding: 0.16rem 0.62rem;
-  border-radius: 999px;
-  background: var(--mm-accent-soft, rgba(42, 86, 107, 0.1));
-  color: var(--mm-accent, #2a566b);
-  letter-spacing: 0.01em;
-}
-
-.pf-links {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-}
-
-.pf-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.32rem;
-  padding: 0.36rem 0.92rem;
-  border-radius: var(--mm-r-sm, 8px);
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--mm-accent, #2a566b);
-  background: transparent;
-  border: 1px solid var(--line-color);
-  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
-}
-
-.pf-links a:hover {
-  background: var(--mm-accent-soft, rgba(42, 86, 107, 0.12));
-  border-color: var(--mm-accent, #2a566b);
-  color: var(--mm-accent, #2a566b);
-  transform: translateY(-1px);
-}
-
-.pf-links a::after {
-  content: "→";
-  font-size: 0.82em;
-  transition: transform 0.2s ease;
-}
-
-.pf-links a:hover::after {
-  transform: translateX(2px);
-}
-
-/* Flagship entry: full-width video on top, write-up and stills below */
-.pf-flagship {
-  display: block;
-}
-
-.pf-flagship-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.4rem 1.65rem;
-  margin-top: 1.35rem;
-}
-
-@media (min-width: 900px) {
-  .pf-flagship-body {
-    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
-  }
-}
-
-.pf-flagship .pf-title {
-  font-size: 1.5rem;
-}
-
-/* Video cover: custom.js swaps in the player on click */
-.pf-cover {
-  position: absolute;
-  inset: 0;
-  display: block;
-}
-
-.pf-play {
-  position: absolute;
-  left: 1.4rem;
-  bottom: 1.4rem;
-  width: 4rem;
-  height: 4rem;
-  border-radius: 50%;
-  background: rgba(16, 18, 22, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  transition: background-color 0.25s ease;
-}
-
-.pf-play::after {
-  content: "";
-  position: absolute;
-  left: 54%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  border-style: solid;
-  border-width: 0.62rem 0 0.62rem 1rem;
-  border-color: transparent transparent transparent #f4f7fa;
-}
-
-.pf-cover:hover .pf-play,
-.pf-cover:focus-visible .pf-play {
-  background: #2a566b;
-}
-
-.pf-cover:focus-visible {
-  outline: 2px solid var(--mm-accent, #2a566b);
-  outline-offset: -2px;
-}
-
-@media (max-width: 767px) {
-  .pf-play {
-    left: 0.8rem;
-    bottom: 0.8rem;
-    width: 3rem;
-    height: 3rem;
-  }
-}
-
-.pf-stills {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 0.9rem;
-  align-content: start;
-}
-
-.pf-stills figure {
-  margin: 0;
-}
-
-.pf-stills figcaption {
-  margin-top: 0.4rem;
-  font-size: 0.78rem;
-  color: var(--sec-text-color, #5d6673);
-}
-
-@media (max-width: 767px) {
-  .pf-item {
-    padding: 1.15rem;
-  }
-  .pf-head-title {
-    font-size: 1.35rem;
-  }
-}
-</style>
-
-<div class="pf-wrap">
-
-<div class="pf-head">
-  <div>
-    <div class="pf-head-kicker">Warwick · MSc Games Engineering</div>
-    <h2 class="pf-head-title">项目演示与系统拆解</h2>
-    <p class="pf-head-desc">近期完成的可运行游戏原型、演示录像与战斗机制分析。项目源码或演示视频附在对应条目下方。</p>
-  </div>
-  <div class="pf-head-actions">
-    <a class="pf-btn-primary" href="/portfolio/resume.pdf" target="_blank" rel="noopener">查看简历（PDF） →</a>
-    <a class="pf-btn-ghost" href="https://github.com/MomoeQWQ" target="_blank" rel="noopener">GitHub</a>
+  <div class="pf-intro">
+  <p>近期完成的可运行游戏原型、演示录像与战斗机制分析。项目源码或演示视频附在对应条目下方。</p>
+  <div class="pf-actions">
+    <a class="pf-btn pf-btn--primary" href="/portfolio/resume.pdf" target="_blank" rel="noopener">查看简历（PDF）</a>
+    <a class="pf-btn" href="https://github.com/MomoeQWQ" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div>
 
-<nav class="pf-jump" aria-label="作品目录快捷跳转">
-  <a href="#yanyudu"><b>01</b> 烟雨渡</a>
-  <a href="#dungeon-adventure"><b>02</b> Dungeon Adventure</a>
-  <a href="#ue5-act-demo"><b>03</b> UE5 战斗玩法 demo</a>
-  <a href="#unity-avg-card"><b>04</b> AVG + 策略卡牌 demo</a>
-  <a href="#trex-forest"><b>05</b> D3D12 恐龙森林</a>
-  <a href="#ow-tracer"><b>06</b> 猎空技能拆解案</a>
+<nav class="pf-tabs" aria-label="跳到某个项目">
+  <a href="#yanyudu">烟雨渡</a>
+  <a href="#dungeon-adventure">Dungeon Adventure</a>
+  <a href="#ue5-act-demo">UE5 战斗玩法</a>
+  <a href="#unity-avg-card">AVG + 策略卡牌</a>
+  <a href="#trex-forest">D3D12 恐龙森林</a>
+  <a href="#ow-tracer">猎空拆解案</a>
 </nav>
 
-<div class="pf-section">
-  <span class="pf-section-mark" aria-hidden="true"></span>
-  <span class="pf-section-cn">游戏项目与原型</span>
-  <span class="pf-section-en">Playable Demos</span>
-</div>
-
-<div class="pf-item pf-flagship" id="yanyudu">
+<section class="pf-item pf-flagship" id="yanyudu">
   <div class="pf-frame"><a class="pf-cover" href="https://www.bilibili.com/video/BV1qHUCzoEqP/?t=3" target="_blank" rel="noopener" data-player="https://player.bilibili.com/player.html?bvid=BV1qHUCzoEqP&autoplay=1&t=3" data-title="《烟雨渡》演示视频" aria-label="播放《烟雨渡》演示视频"><img src="/portfolio/yanyudu-title.jpg" srcset="/img/loading.gif" lazyload alt="《烟雨渡》标题画面：主角撑伞站在雨中的石桥上" width="1600" height="900"><span class="pf-play" aria-hidden="true"></span></a></div>
   <div class="pf-flagship-body">
     <div class="pf-body">
-      <div class="pf-head-row">
-        <p class="pf-title">《烟雨渡》机关伞 ARPG 战斗 demo</p>
-        <span class="pf-index">01</span>
-      </div>
-      <div class="pf-meta">
-        <span>Unreal Engine 5</span>
-        <span class="pf-meta-sep">·</span>
-        <span>个人项目，AI 辅助开发</span>
-        <span class="pf-meta-sep">·</span>
-        <span>2026.12</span>
-      </div>
-      <div class="mm-metrics-strip">
-        <div class="mm-metric-cell"><span class="mm-metric-val">5 + 2</span><span class="mm-metric-label">五段普攻与两种派生</span></div>
-        <div class="mm-metric-cell"><span class="mm-metric-val mm-metric-val--amber">4 + 2</span><span class="mm-metric-label">四种小怪与两场 BOSS</span></div>
-        <div class="mm-metric-cell"><span class="mm-metric-val">1 周</span><span class="mm-metric-label">做出可通关流程</span></div>
-      </div>
+      <h2 class="pf-title mm-hang">《烟雨渡》机关伞 ARPG 战斗 demo</h2>
+      <p class="mm-meta">Unreal Engine 5 · 个人项目，AI 辅助开发 · 2026.12</p>
+      <dl class="pf-facts">
+        <div><dt>五段普攻与两种派生</dt><dd>5 + 2</dd></div>
+        <div><dt>四种小怪与两场 BOSS</dt><dd>4 + 2</dd></div>
+        <div><dt>做出可通关流程</dt><dd>1 周</dd></div>
+      </dl>
       <ul>
         <li><strong>核心机制</strong>：整套技能围绕“伞是否在手”设计。在手时可以连段、格挡、伞跃和放大招；离手后不能攻击，只能走位、翻滚或归伞，由此形成“投伞、突进接伞、再投”的循环。</li>
         <li><strong>连段</strong>：五段普攻加两种长按派生，直线投伞和环绕飘伞。离手规则、收伞待机、飘伞轨迹和命中停顿都按实机手感改过多轮。</li>
@@ -785,148 +276,97 @@
         <li><strong>分工</strong>：机制方案、试玩验收和迭代方向由我负责，代码和大部分资源由 AI Agent 完成。</li>
       </ul>
       <p class="pf-tags"><span>UE5</span><span>战斗设计</span><span>敌人设计</span><span>数值调优</span><span>AI 协作</span></p>
-      <p class="pf-links"><a href="https://www.bilibili.com/video/BV1qHUCzoEqP/" target="_blank" rel="noopener">B 站视频</a></p>
+      <p class="mm-links"><a href="https://www.bilibili.com/video/BV1qHUCzoEqP/" target="_blank" rel="noopener">B 站视频</a></p>
     </div>
     <div class="pf-stills">
       <figure><div class="pf-frame"><img src="/portfolio/yanyudu-break.jpg" srcset="/img/loading.gif" lazyload alt="《烟雨渡》：BOSS 赤甲被破韧，主角的伞在身前展开" width="960" height="540" loading="lazy"></div><figcaption>BOSS 战：打空韧性后的破防</figcaption></figure>
       <figure><div class="pf-frame"><img src="/portfolio/yanyudu-bamboo.jpg" srcset="/img/loading.gif" lazyload alt="《烟雨渡》：竹林中同时面对盾兵等敌人，地面有红色预警圈" width="960" height="540" loading="lazy"></div><figcaption>竹林：混合敌人与地面预警</figcaption></figure>
     </div>
   </div>
-</div>
+</section>
 
-<div class="pf-item" id="dungeon-adventure">
-  <div class="pf-media"><div class="pf-frame pf-frame-43"><video controls preload="none" poster="/portfolio/dungeon-adventure-poster.jpg" src="/portfolio/dungeon-adventure.mp4"></video></div></div>
+<section class="pf-item" id="dungeon-adventure">
+  <div class="pf-media"><div class="pf-frame pf-frame--43"><a class="pf-cover" href="/portfolio/dungeon-adventure.mp4" data-video="/portfolio/dungeon-adventure.mp4" data-title="Dungeon Adventure 演示视频" aria-label="播放 Dungeon Adventure 演示视频"><img src="/portfolio/dungeon-adventure-poster.jpg" srcset="/img/loading.gif" lazyload alt="Dungeon Adventure 游戏画面：俯视角地牢，角色面对史莱姆与蝙蝠" width="1024" height="768" loading="lazy"><span class="pf-play" aria-hidden="true"></span></a></div></div>
   <div class="pf-body">
-    <div class="pf-head-row">
-      <p class="pf-title">Dungeon Adventure</p>
-      <span class="pf-index">02</span>
-    </div>
-    <div class="pf-meta">
-      <span>C++ 无引擎俯视角地牢动作游戏</span>
-      <span class="pf-meta-sep">·</span>
-      <span>华威硕士课程项目</span>
-      <span class="pf-meta-sep">·</span>
-      <span style="white-space: nowrap;">2026.10 – 2026.11</span>
-    </div>
-    <div class="mm-metrics-strip">
-      <div class="mm-metric-cell"><span class="mm-metric-val">~3600 行</span><span class="mm-metric-label">无引擎 C++ 实现</span></div>
-      <div class="mm-metric-cell"><span class="mm-metric-val mm-metric-val--amber">16 → 2 ms</span><span class="mm-metric-label">2000 敌人逻辑帧</span></div>
-      <div class="mm-metric-cell"><span class="mm-metric-val">43 → 150 FPS</span><span class="mm-metric-label">均匀网格空间划分</span></div>
-    </div>
+    <h2 class="pf-title">Dungeon Adventure</h2>
+    <p class="mm-meta">C++ 无引擎俯视角地牢动作游戏 · 华威硕士课程项目 · 2026.10 – 2026.11</p>
+    <dl class="pf-facts">
+      <div><dt>2000 敌人逻辑帧</dt><dd>16 → 2 ms</dd></div>
+      <div><dt>均匀网格空间划分</dt><dd>43 → 150 FPS</dd></div>
+      <div><dt>无引擎 C++ 实现</dt><dd>~3600 行</dd></div>
+    </dl>
     <ul>
       <li>仅基于课程提供的窗口与像素缓冲接口，自行实现渲染、相机、Tilemap、位图字体与碰撞系统，并完成 Game / World / Entities / Render 分层重构。</li>
       <li>不使用 STL 容器，实体管理基于自研动态数组实现。</li>
       <li>设计战士、游侠、法师三名英雄，各具普攻、远程与技能循环及法力系统；包含三类敌人、炮台、地刺、机关门与固定 / 无尽模式、存读档及本地双人（beta）。</li>
     </ul>
     <p class="pf-tags"><span>C++</span><span>DirectX 11</span><span>空间划分</span><span>存档系统</span></p>
-    <p class="pf-links"><a href="https://github.com/MomoeQWQ/Dungeon-Adventure" target="_blank" rel="noopener">GitHub 仓库</a></p>
+    <p class="mm-links"><a href="https://github.com/MomoeQWQ/Dungeon-Adventure" target="_blank" rel="noopener">GitHub 仓库</a></p>
   </div>
-</div>
+</section>
 
-<div class="pf-item pf-item--alt" id="ue5-act-demo">
-  <div class="pf-media"><div class="pf-frame"><iframe src="https://player.bilibili.com/player.html?bvid=BV1hBXbBeE7s&autoplay=0" scrolling="no" allowfullscreen loading="lazy" title="UE5 练习 demo 演示视频"></iframe></div></div>
+<section class="pf-item pf-item--flip" id="ue5-act-demo">
+  <div class="pf-media"><div class="pf-frame"><a class="pf-cover" href="https://www.bilibili.com/video/BV1hBXbBeE7s" target="_blank" rel="noopener" data-player="https://player.bilibili.com/player.html?bvid=BV1hBXbBeE7s&autoplay=1&t=6" data-title="UE5 战斗玩法 demo 演示视频" aria-label="播放 UE5 战斗玩法 demo 演示视频"><img src="/portfolio/ue5-demo.jpg" srcset="/img/loading.gif" lazyload alt="UE5 demo 画面：白盒关卡里主角与一名敌人近身交战" width="960" height="540" loading="lazy"><span class="pf-play" aria-hidden="true"></span></a></div></div>
   <div class="pf-body">
-    <div class="pf-head-row">
-      <p class="pf-title">UE5 战斗玩法 demo</p>
-      <span class="pf-index">03</span>
-    </div>
-    <div class="pf-meta">
-      <span>Unreal Engine 5</span>
-      <span class="pf-meta-sep">·</span>
-      <span>蓝图实现</span>
-      <span class="pf-meta-sep">·</span>
-      <span>2026.03</span>
-    </div>
+    <h2 class="pf-title">UE5 战斗玩法 demo</h2>
+    <p class="mm-meta">Unreal Engine 5 · 蓝图实现 · 2026.03</p>
     <ul>
       <li>在白盒关卡中从零搭建第三人称 ACT 基础玩法闭环。</li>
       <li>涵盖 3C 镜头与位移、普攻连段、闪避、弹反、基础敌人 AI、伤害判定与血条 UI。</li>
     </ul>
     <p class="pf-tags"><span>UE5</span><span>蓝图</span><span>3C</span><span>战斗系统</span></p>
-    <p class="pf-links"><a href="https://www.bilibili.com/video/BV1hBXbBeE7s" target="_blank" rel="noopener">B 站视频</a><a href="/2026/03/24/UE5蓝图学习——攻击、hitbox与HP条/">开发笔记</a></p>
+    <p class="mm-links"><a href="https://www.bilibili.com/video/BV1hBXbBeE7s" target="_blank" rel="noopener">B 站视频</a><a href="/2026/03/24/UE5蓝图学习——攻击、hitbox与HP条/">开发笔记</a></p>
   </div>
-</div>
+</section>
 
-<div class="pf-item" id="unity-avg-card">
-  <div class="pf-media"><div class="pf-frame"><iframe src="https://player.bilibili.com/player.html?bvid=BV1T9SZBKE64&autoplay=0" scrolling="no" allowfullscreen loading="lazy" title="AVG + 策略卡牌 demo 演示视频"></iframe></div></div>
+<section class="pf-item" id="unity-avg-card">
+  <div class="pf-media"><div class="pf-frame"><a class="pf-cover" href="https://www.bilibili.com/video/BV1T9SZBKE64/" target="_blank" rel="noopener" data-player="https://player.bilibili.com/player.html?bvid=BV1T9SZBKE64&autoplay=1" data-title="AVG + 策略卡牌 demo 演示视频" aria-label="播放 AVG + 策略卡牌 demo 演示视频"><img src="/portfolio/avg-card.jpg" srcset="/img/loading.gif" lazyload alt="卡牌对战画面：左侧是合成区，右侧是对手小师父，下方是手牌" width="1200" height="674" loading="lazy"><span class="pf-play" aria-hidden="true"></span></a></div></div>
   <div class="pf-body">
-    <div class="pf-head-row">
-      <p class="pf-title">AVG + 策略卡牌 demo</p>
-      <span class="pf-index">04</span>
-    </div>
-    <div class="pf-meta">
-      <span>Unity</span>
-      <span class="pf-meta-sep">·</span>
-      <span>Game Jam 参赛作品</span>
-      <span class="pf-meta-sep">·</span>
-      <span>策划兼程序</span>
-    </div>
+    <h2 class="pf-title">AVG + 策略卡牌 demo</h2>
+    <p class="mm-meta">Unity · Game Jam 参赛作品 · 策划兼程序</p>
     <ul>
       <li>用 Unity 实现 AVG 叙事与策略卡牌对战结合的概念场景。</li>
       <li>设计基础卡牌结构与“合成”玩法机制。</li>
       <li>编写简易卡牌配置工具，方便文案与其他策划直接协作与复用扩展。</li>
     </ul>
     <p class="pf-tags"><span>Unity</span><span>AVG</span><span>策略卡牌</span><span>编辑器工具</span></p>
-    <p class="pf-links"><a href="https://www.bilibili.com/video/BV1T9SZBKE64/" target="_blank" rel="noopener">B 站视频</a></p>
+    <p class="mm-links"><a href="https://www.bilibili.com/video/BV1T9SZBKE64/" target="_blank" rel="noopener">B 站视频</a></p>
   </div>
-</div>
+</section>
 
-<div class="pf-item pf-item--alt" id="trex-forest">
-  <div class="pf-media"><a href="/2026/12/15/D3D12-TRex-Forest/"><div class="pf-frame pf-frame-43 pf-frame--tilt"><img src="/portfolio/trex-forest-poster.jpg" srcset="/img/loading.gif" lazyload alt="恐龙森林游戏画面：近处的霸王龙" width="782" height="529" loading="lazy"></div></a></div>
+<section class="pf-item pf-item--flip" id="trex-forest">
+  <div class="pf-media"><div class="pf-frame pf-frame--43"><a href="/2026/12/15/D3D12-TRex-Forest/" tabindex="-1" aria-hidden="true"><img src="/portfolio/trex-forest-poster.jpg" srcset="/img/loading.gif" lazyload alt="" width="782" height="529" loading="lazy"></a></div></div>
   <div class="pf-body">
-    <div class="pf-head-row">
-      <p class="pf-title">D3D12 恐龙森林</p>
-      <span class="pf-index">05</span>
-    </div>
-    <div class="pf-meta">
-      <span>C++ / Direct3D 12 第一人称小游戏</span>
-      <span class="pf-meta-sep">·</span>
-      <span>华威硕士课程项目</span>
-      <span class="pf-meta-sep">·</span>
-      <span>2026.12</span>
-    </div>
-    <div class="mm-metrics-strip">
-      <div class="mm-metric-cell"><span class="mm-metric-val">0.95 ms</span><span class="mm-metric-label">5000 棵树帧耗时</span></div>
-      <div class="mm-metric-cell"><span class="mm-metric-val mm-metric-val--amber">2.7 倍</span><span class="mm-metric-label">实例化提速</span></div>
-      <div class="mm-metric-cell"><span class="mm-metric-val">3000 丛</span><span class="mm-metric-label">风吹草地</span></div>
-    </div>
+    <h2 class="pf-title">D3D12 恐龙森林</h2>
+    <p class="mm-meta">C++ / Direct3D 12 第一人称小游戏 · 华威硕士课程项目 · 2026.12</p>
+    <dl class="pf-facts">
+      <div><dt>实例化提速</dt><dd>2.7 倍</dd></div>
+      <div><dt>5000 棵树帧耗时</dt><dd>0.95 ms</dd></div>
+      <div><dt>风吹草地</dt><dd>3000 丛</dd></div>
+    </dl>
     <ul>
       <li>在课程提供的基础框架上，实现实例化树林与草地、法线贴图、Blinn-Phong 光照、距离雾和顶点着色器风吹草动。</li>
       <li>霸王龙使用骨骼动画，由待机、咆哮、追击、攻击、死亡五个状态驱动；发现与放弃追击的距离分开设置，攻击在动画中段结算伤害，留出闪避时间。</li>
       <li>关卡由文本文件配置；碰撞盒只取树干部分，可在运行时切换显示。</li>
     </ul>
     <p class="pf-tags"><span>C++</span><span>Direct3D 12</span><span>HLSL</span><span>骨骼动画</span></p>
-    <p class="pf-links"><a href="https://github.com/MomoeQWQ/Assignment_CG" target="_blank" rel="noopener">GitHub 仓库</a><a href="/2026/12/15/D3D12-TRex-Forest/">开发笔记</a></p>
+    <p class="mm-links"><a href="/2026/12/15/D3D12-TRex-Forest/">开发笔记</a><a href="https://github.com/MomoeQWQ/Assignment_CG" target="_blank" rel="noopener">GitHub 仓库</a></p>
   </div>
-</div>
+</section>
 
-<div class="pf-section">
-  <span class="pf-section-mark" aria-hidden="true"></span>
-  <span class="pf-section-cn">系统与战斗拆解</span>
-  <span class="pf-section-en">Design Teardown</span>
-</div>
-
-<div class="pf-item" id="ow-tracer">
-  <div class="pf-media"><a href="/2026/03/18/OW_tracer_Dismantling_Case/"><div class="pf-frame pf-frame--tilt"><img src="/img/守望先锋“猎空”（Tracer）技能技能组设计与底层逻辑拆解/1774357870598.png" srcset="/img/loading.gif" lazyload alt="守望先锋 猎空"></div></a></div>
+<section class="pf-item" id="ow-tracer">
+  <div class="pf-media"><div class="pf-frame"><a href="/2026/03/18/OW_tracer_Dismantling_Case/" tabindex="-1" aria-hidden="true"><img src="/portfolio/ow-tracer.jpg" srcset="/img/loading.gif" lazyload alt="" width="762" height="428" loading="lazy"></a></div></div>
   <div class="pf-body">
-    <div class="pf-head-row">
-      <p class="pf-title">《守望先锋》“猎空”技能组设计与底层逻辑拆解</p>
-      <span class="pf-index">06</span>
-    </div>
-    <div class="pf-meta">
-      <span>战斗策划拆解案</span>
-      <span class="pf-meta-sep">·</span>
-      <span>2026.03</span>
-    </div>
+    <h2 class="pf-title mm-hang">《守望先锋》“猎空”技能组设计与底层逻辑拆解</h2>
+    <p class="mm-meta">战斗策划拆解案 · 2026.03</p>
     <ul>
       <li>从战斗体验视角拆解猎空整套技能组：脉冲双枪、闪现、闪回与终极技能各自的定位与节奏配合。</li>
       <li>结合 UE5 / Unity 的实现经验，补充状态机与数值层面的底层实现分析。</li>
     </ul>
     <p class="pf-tags"><span>战斗策划</span><span>技能设计</span><span>FPS</span></p>
-    <p class="pf-links"><a href="/2026/03/18/OW_tracer_Dismantling_Case/">阅读全文</a></p>
+    <p class="mm-links"><a href="/2026/03/18/OW_tracer_Dismantling_Case/">阅读全文</a></p>
   </div>
-</div>
-
-</div>
+</section>
 
 
   
@@ -979,7 +419,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <div class="mm-footer-bar"> <div class="mm-footer-left"> <span class="mm-footer-dot" aria-hidden="true"></span> <span>© 2026 Momoe</span> <span class="mm-footer-sep">//</span> <span>Games Engineering &amp; Design</span> </div> <div class="mm-footer-right"> <span>Warwick, UK</span> <span class="mm-footer-sep">·</span> <a href="https://hexo.io" target="_blank" rel="nofollow noopener">Hexo</a> <span class="mm-footer-sep">/</span> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener">Fluid</a> </div> </div> 
+       <div class="mm-footer"> <span>© 2026 Momoe</span> <span>Warwick, UK</span> <span>由 <a href="https://hexo.io" target="_blank" rel="nofollow noopener">Hexo</a> 和 <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener">Fluid</a> 驱动</span> </div> 
     </div>
   
   

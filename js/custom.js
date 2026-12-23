@@ -1,17 +1,16 @@
-/* ==========================================================================
-   Momoe's Blog — Tactile Interactions, Hero Slideshow & Rhodes Motion (v3)
-   Zero dependencies, 60fps GPU-composited, respects prefers-reduced-motion.
-   ========================================================================== */
+/* Momoe's Blog — behaviour on top of the Fluid theme.
+   Page content is rendered at build time (layout-overrides/ and
+   source/_data/home.yml); this file only adds interaction. */
 (function () {
   "use strict";
 
   var prefersReducedMotion =
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
   var hasFinePointer =
     window.matchMedia && window.matchMedia("(pointer: fine)").matches;
 
+  /* Home page artwork. Leave `source` empty when there is no page to link to. */
   var HERO_SLIDES = [
     {
       src: "/img/img1.jpg",
@@ -127,120 +126,68 @@
     }
   ];
 
-  var FEATURED_PROJECTS = [
-    {
-      title: "《烟雨渡》",
-      subtitle: "UE5 机关伞 ARPG 战斗 demo · 个人项目，AI 辅助开发 · 2026.12",
-      badge: "UE5 Demo",
-      poster: "/portfolio/yanyudu-poster.jpg",
-      desc: "整套技能围绕“伞是否在手”设计：投出去、突进接回来、再投出去。每种敌人对应一项技能，数值可在游戏里实时调。",
-      metrics: [
-        { val: "5 + 2", label: "五段普攻与两种派生", amber: false },
-        { val: "4 + 2", label: "四种小怪与两场 BOSS", amber: true },
-        { val: "1 周", label: "做出可通关流程", amber: false }
-      ],
-      tags: ["UE5", "战斗设计", "敌人设计", "数值调优"],
-      detailUrl: "/portfolio/#yanyudu",
-      extUrl: "https://www.bilibili.com/video/BV1qHUCzoEqP/",
-      extLabel: "B 站视频"
-    },
-    {
-      title: "Dungeon Adventure",
-      subtitle: "C++ 无引擎俯视角地牢动作游戏 · 华威大学课程项目 · 2026.10 – 2026.11",
-      badge: "C++ Demo",
-      poster: "/portfolio/dungeon-adventure-poster.jpg",
-      desc: "基于像素级绘制接口从零搭建渲染、Tilemap、位图字体与自研动态数组，并完成分层架构重构；含三名英雄、无尽地图与存读档。",
-      metrics: [
-        { val: "~3600 行", label: "无引擎 C++ 实现", amber: false },
-        { val: "16 → 2 ms", label: "2000 敌人逻辑帧", amber: true },
-        { val: "43 → 150 FPS", label: "均匀网格加速", amber: false }
-      ],
-      tags: ["C++", "DirectX 11", "空间划分", "分层架构"],
-      detailUrl: "/portfolio/#dungeon-adventure",
-      extUrl: "https://github.com/MomoeQWQ/Dungeon-Adventure",
-      extLabel: "GitHub"
-    }
-  ];
-
-  function isHomepagePath() {
-    var path = window.location.pathname.replace(/index\.html$/, "");
-    return path === "/" || path.indexOf("/page/") === 0;
+  function currentPath() {
+    return window.location.pathname.replace(/index\.html$/, "");
   }
 
-  function isFirstHomePage() {
-    var path = window.location.pathname.replace(/index\.html$/, "");
-    return path === "/";
+  function icon(paths) {
+    return (
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      paths +
+      "</svg>"
+    );
   }
 
-  /* 1. Active Nav Link, Brand Accent Mark & Search Keyboard Shortcut */
-  function initNavHighlights() {
-    var path = window.location.pathname.replace(/index\.html$/, "");
-    var links = document.querySelectorAll("#navbar .navbar-nav .nav-link");
-    links.forEach(function (link) {
+  /* Current page in the nav, brand mark, and the search shortcut */
+  function initNav() {
+    var path = currentPath();
+    document.querySelectorAll("#navbar .navbar-nav .nav-link").forEach(function (link) {
       var href = link.getAttribute("href");
       if (!href || href === "javascript:;") return;
-
-      var normalized = href.replace(/index\.html$/, "");
-      if (normalized === "/portfolio/") {
-        link.classList.add("mm-nav-featured");
-      }
-
-      var isHome =
-        normalized === "/" && (path === "/" || path.indexOf("/page/") === 0);
-      var isExact =
-        normalized !== "/" &&
-        (path === normalized || path.indexOf(normalized) === 0);
-
-      if (isHome || isExact) {
+      var active =
+        href === "/"
+          ? path === "/" || path.indexOf("/page/") === 0
+          : path.indexOf(href) === 0;
+      if (active) {
         link.classList.add("mm-nav-active");
+        link.setAttribute("aria-current", "page");
       }
     });
 
-    /* Commercial geometric brand mark + amber period on Momoe. */
     var brand = document.querySelector("#navbar .navbar-brand");
-    if (brand && !brand.querySelector(".mm-brand-mark")) {
+    if (brand) {
       var mark = document.createElement("span");
       mark.className = "mm-brand-mark";
       mark.setAttribute("aria-hidden", "true");
       brand.insertBefore(mark, brand.firstChild);
-
       var strong = brand.querySelector("strong");
       if (strong && strong.textContent.trim() === "Momoe.") {
         strong.innerHTML = 'Momoe<span class="mm-brand-dot">.</span>';
       }
     }
 
-    /* Subtle '/' keycap hint & Ctrl+K / '/' search shortcut */
     var searchLink = document.querySelector("#search-btn .nav-link");
-    if (searchLink && !searchLink.querySelector(".mm-kbd-hint")) {
-      var kbd = document.createElement("span");
-      kbd.className = "mm-kbd-hint";
-      kbd.setAttribute("aria-hidden", "true");
-      kbd.textContent = "/";
-      searchLink.appendChild(kbd);
-    }
+    var modal = document.getElementById("modalSearch");
+    if (!searchLink || !modal) return;
+
+    var kbd = document.createElement("span");
+    kbd.className = "mm-kbd-hint";
+    kbd.setAttribute("aria-hidden", "true");
+    kbd.textContent = "/";
+    searchLink.appendChild(kbd);
 
     document.addEventListener("keydown", function (e) {
-      var tag = (e.target && e.target.tagName) || "";
-      var isTyping =
-        tag === "INPUT" ||
-        tag === "TEXTAREA" ||
-        (e.target && e.target.isContentEditable);
-
-      var openSearch =
+      var t = e.target || {};
+      var typing =
+        t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable;
+      var plain = !e.ctrlKey && !e.metaKey && !e.altKey;
+      var wanted =
         ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") ||
-        (!isTyping && !e.ctrlKey && !e.metaKey && !e.altKey && e.key === "/");
-
-      if (!openSearch) return;
-      var modal = document.getElementById("modalSearch");
-      if (!modal) return;
-
+        (!typing && plain && e.key === "/");
+      if (!wanted) return;
       e.preventDefault();
-      if (window.jQuery) {
-        window.jQuery(modal).modal("show");
-      } else if (searchLink) {
-        searchLink.click();
-      }
+      if (window.jQuery) window.jQuery(modal).modal("show");
+      else searchLink.click();
       setTimeout(function () {
         var input = document.getElementById("local-search-input");
         if (input) input.focus();
@@ -248,215 +195,124 @@
     });
   }
 
-  /* 1b. Subtle Architectural Viewfinder Frame on Banner & Industrial Board Header Strip */
-  function initIndustrialChrome() {
-    var banner = document.getElementById("banner");
-    if (banner && !banner.querySelector(".mm-banner-frame")) {
-      var frame = document.createElement("div");
-      frame.className = "mm-banner-frame";
-      frame.setAttribute("aria-hidden", "true");
-      banner.appendChild(frame);
-    }
-
-    var board = document.getElementById("board");
-    if (!board || board.querySelector(".mm-board-strip")) return;
-
-    var path = window.location.pathname.replace(/index\.html$/, "");
-    var moduleLabel = "POST";
-
-    if (path === "/" || path.indexOf("/page/") === 0) {
-      moduleLabel = "INDEX";
-    } else if (path.indexOf("/portfolio") === 0) {
-      moduleLabel = "PORTFOLIO";
-    } else if (path.indexOf("/archives") === 0) {
-      moduleLabel = "ARCHIVE";
-    } else if (path.indexOf("/categories") === 0) {
-      moduleLabel = "CATEGORIES";
-    } else if (path.indexOf("/tags") === 0) {
-      moduleLabel = "TAGS";
-    } else if (path.indexOf("/about") === 0) {
-      moduleLabel = "ABOUT";
-    } else if (document.querySelector(".post-content")) {
-      moduleLabel = document.getElementById("hexo-blog-encrypt")
-        ? "POST · LOCKED"
-        : "POST";
-    }
-
-    var strip = document.createElement("div");
-    strip.className = "mm-board-strip";
-    strip.setAttribute("aria-hidden", "true");
-    strip.innerHTML =
-      '<span class="mm-board-strip-l">' +
-      '<span class="mm-board-strip-pip"></span>' +
-      '<span>MOMOE <span class="mm-board-strip-amber">/</span> ' +
-      moduleLabel +
-      "</span>" +
-      "</span>";
-
-    /* Insert neatly inside the main inner content column so widths stay aligned */
-    var target =
-      board.querySelector(".post-content") ||
-      board.querySelector(".about-content") ||
-      board.querySelector(".col-12.col-md-10");
-
-    if (target) {
-      target.insertBefore(strip, target.firstChild);
-    }
+  /* Slide the nav away while reading down, bring it back on the way up */
+  function initNavAutoHide() {
+    var nav = document.getElementById("navbar");
+    if (!nav) return;
+    var root = document.documentElement;
+    var last = window.scrollY;
+    window.addEventListener(
+      "scroll",
+      function () {
+        var y = window.scrollY;
+        if (y < 320 || nav.classList.contains("navbar-col-show")) {
+          root.classList.remove("mm-nav-away");
+          last = y;
+          return;
+        }
+        if (Math.abs(y - last) < 8) return;
+        root.classList.toggle("mm-nav-away", y > last);
+        last = y;
+      },
+      { passive: true }
+    );
   }
 
-  /* 2. Homepage Hero Identity Pill & Quick Portfolio/Resume Actions */
-  function initHomepageHero() {
-    if (!isHomepagePath()) return;
-    document.body.classList.add("mm-is-home");
+  /* Home page slideshow */
+  function initSlideshow() {
+    var banner = document.querySelector(".banner--home");
+    if (!banner || HERO_SLIDES.length < 2) return;
 
-    var bannerText = document.querySelector("#banner .banner-text");
-    if (!bannerText || bannerText.querySelector(".mm-hero-actions")) return;
-
-    var sub = document.createElement("div");
-    sub.className = "mm-hero-sub";
-    sub.innerHTML =
-      '<span class="mm-hero-sub-dot" aria-hidden="true"></span>' +
-      "<span>Momoe · MSc Games Engineering @ Warwick · Game Dev &amp; Design</span>";
-
-    var actions = document.createElement("div");
-    actions.className = "mm-hero-actions";
-    actions.innerHTML =
-      '<a class="mm-hero-btn mm-hero-btn--primary mm-magnetic" href="/portfolio/">' +
-      '<span>查看作品集</span><span class="mm-arrow" aria-hidden="true">→</span>' +
-      "</a>" +
-      '<a class="mm-hero-btn mm-hero-btn--ghost mm-magnetic" href="/portfolio/resume.pdf" target="_blank" rel="noopener">' +
-      "<span>简历 PDF</span>" +
-      "</a>";
-
-    bannerText.appendChild(sub);
-    bannerText.appendChild(actions);
-  }
-
-  /* 3. Homepage Hero Slideshow */
-  function initHeroSlideshow() {
-    if (!isHomepagePath() || HERO_SLIDES.length < 2) return;
-    var banner = document.getElementById("banner");
-    if (!banner || banner.querySelector(".mm-slide-layer")) return;
-
-    var layerA = document.createElement("div");
-    layerA.className = "mm-slide-layer is-active";
-    var layerB = document.createElement("div");
-    layerB.className = "mm-slide-layer";
-
-    banner.insertBefore(layerB, banner.firstChild);
-    banner.insertBefore(layerA, banner.firstChild);
+    var front = document.createElement("div");
+    var back = document.createElement("div");
+    front.className = "mm-slide-layer is-active";
+    back.className = "mm-slide-layer";
+    banner.insertBefore(back, banner.firstChild);
+    banner.insertBefore(front, banner.firstChild);
 
     var hud = document.createElement("div");
     hud.className = "mm-slide-hud";
-
-    var creditLink = document.createElement("a");
-    creditLink.className = "mm-slide-credit";
-    creditLink.target = "_blank";
-    creditLink.rel = "noopener noreferrer";
-
-    var controls = document.createElement("div");
-    controls.className = "mm-slide-controls";
-
-    var prevBtn = document.createElement("button");
-    prevBtn.type = "button";
-    prevBtn.className = "mm-slide-btn";
-    prevBtn.setAttribute("aria-label", "上一张插画");
-    prevBtn.textContent = "‹";
-
-    var counterBtn = document.createElement("button");
-    counterBtn.type = "button";
-    counterBtn.className = "mm-slide-counter";
-    counterBtn.title = "点击暂停 / 继续播放";
-
-    var nextBtn = document.createElement("button");
-    nextBtn.type = "button";
-    nextBtn.className = "mm-slide-btn";
-    nextBtn.setAttribute("aria-label", "下一张插画");
-    nextBtn.textContent = "›";
-
-    controls.appendChild(prevBtn);
-    controls.appendChild(counterBtn);
-    controls.appendChild(nextBtn);
-    hud.appendChild(creditLink);
-    hud.appendChild(controls);
+    hud.innerHTML =
+      '<a class="mm-slide-credit" target="_blank" rel="noopener noreferrer"></a>' +
+      '<div class="mm-slide-controls">' +
+      '<button type="button" class="mm-slide-btn" data-step="-1" aria-label="上一张插画">' +
+      icon('<path d="M15 5l-7 7 7 7"/>') +
+      "</button>" +
+      '<button type="button" class="mm-slide-btn" data-toggle-play></button>' +
+      '<button type="button" class="mm-slide-btn" data-step="1" aria-label="下一张插画">' +
+      icon('<path d="M9 5l7 7-7 7"/>') +
+      "</button>" +
+      "</div>";
     banner.appendChild(hud);
 
+    var credit = hud.querySelector(".mm-slide-credit");
+    var playBtn = hud.querySelector("[data-toggle-play]");
     var index = 0;
-    var activeLayer = layerA;
-    var idleLayer = layerB;
-    var paused = false;
+    var request = 0;
+    var paused = prefersReducedMotion;
     var inView = true;
     var timer = null;
-    var INTERVAL_MS = 8000;
+    var INTERVAL_MS = 12000;
 
-    function pad2(n) {
-      return n < 10 ? "0" + n : String(n);
+    function slideAt(i) {
+      return HERO_SLIDES[(i + HERO_SLIDES.length) % HERO_SLIDES.length];
     }
 
-    function preload(idx) {
-      var target = HERO_SLIDES[(idx + HERO_SLIDES.length) % HERO_SLIDES.length];
-      var img = new Image();
-      img.src = target.src;
+    function preload(i) {
+      new Image().src = slideAt(i).src;
     }
 
-    function updateHud() {
-      var s = HERO_SLIDES[index];
-      counterBtn.textContent =
-        pad2(index + 1) +
-        " / " +
-        pad2(HERO_SLIDES.length) +
-        (paused ? " ❚❚" : "");
-
-      creditLink.innerHTML =
-        '<span class="mm-slide-credit-dot" aria-hidden="true"></span>' +
-        "<span>" +
-        s.title +
-        " · " +
-        s.artist +
-        (s.source ? " ↗" : "") +
-        "</span>";
-
-      if (s.source) {
-        creditLink.href = s.source;
-        creditLink.style.pointerEvents = "auto";
-      } else {
-        creditLink.removeAttribute("href");
-        creditLink.style.pointerEvents = "none";
-      }
-    }
-
-    function applyToLayer(layer, slide, animateZoom) {
+    function paint(layer, slide) {
       layer.style.backgroundImage = 'url("' + slide.src + '")';
       layer.style.backgroundPosition = slide.pos || "center 32%";
       layer.classList.remove("is-kenburns");
-      if (animateZoom && !prefersReducedMotion) {
+      if (!prefersReducedMotion) {
         void layer.offsetWidth;
         layer.classList.add("is-kenburns");
       }
     }
 
-    function goTo(nextIdx) {
-      var targetIdx = (nextIdx + HERO_SLIDES.length) % HERO_SLIDES.length;
-      var slide = HERO_SLIDES[targetIdx];
+    function updateHud() {
+      var s = HERO_SLIDES[index];
+      if (s.source) {
+        credit.href = s.source;
+        credit.textContent = s.title + " / " + s.artist;
+        credit.setAttribute("aria-label", "插画原作：" + credit.textContent);
+      } else {
+        credit.removeAttribute("href");
+        credit.removeAttribute("aria-label");
+        credit.textContent = s.title;
+      }
+    }
 
+    function updatePlayBtn() {
+      playBtn.setAttribute("aria-label", paused ? "继续轮播" : "暂停轮播");
+      playBtn.innerHTML = paused
+        ? icon('<path d="M8 5l11 7-11 7z" fill="currentColor"/>')
+        : icon('<path d="M9 5v14M15 5v14"/>');
+    }
+
+    function goTo(i) {
+      var target = (i + HERO_SLIDES.length) % HERO_SLIDES.length;
+      var id = ++request;
       var loader = new Image();
       loader.onload = function () {
-        applyToLayer(idleLayer, slide, true);
-        idleLayer.classList.add("is-active");
-        activeLayer.classList.remove("is-active");
-
-        var prev = activeLayer;
-        activeLayer = idleLayer;
-        idleLayer = prev;
-        index = targetIdx;
+        if (id !== request) return; /* a newer click won */
+        paint(back, HERO_SLIDES[target]);
+        back.classList.add("is-active");
+        front.classList.remove("is-active");
+        var swap = front;
+        front = back;
+        back = swap;
+        index = target;
         updateHud();
         preload(index + 1);
       };
-      loader.src = slide.src;
+      loader.src = HERO_SLIDES[target].src;
     }
 
-    function restartTimer() {
-      if (timer) clearInterval(timer);
+    function schedule() {
+      clearInterval(timer);
       timer = null;
       if (paused || !inView || document.hidden) return;
       timer = setInterval(function () {
@@ -464,348 +320,202 @@
       }, INTERVAL_MS);
     }
 
-    applyToLayer(activeLayer, HERO_SLIDES[0], !prefersReducedMotion);
+    paint(front, HERO_SLIDES[0]);
     updateHud();
-    preload(1);
-    restartTimer();
+    updatePlayBtn();
+    schedule();
 
-    prevBtn.addEventListener("click", function () {
-      goTo(index - 1);
-      restartTimer();
+    /* Fetch the next picture only after the page itself has finished loading */
+    function preloadLater() {
+      setTimeout(function () {
+        preload(1);
+      }, 2500);
+    }
+    if (document.readyState === "complete") preloadLater();
+    else window.addEventListener("load", preloadLater);
+
+    hud.addEventListener("click", function (e) {
+      var btn = e.target.closest("button");
+      if (!btn) return;
+      if (btn === playBtn) {
+        paused = !paused;
+        updatePlayBtn();
+      } else {
+        goTo(index + Number(btn.getAttribute("data-step")));
+      }
+      schedule();
     });
 
-    nextBtn.addEventListener("click", function () {
-      goTo(index + 1);
-      restartTimer();
-    });
+    /* Swipe on touch screens */
+    var startX = null;
+    var startY = null;
+    banner.addEventListener(
+      "touchstart",
+      function (e) {
+        startX = e.touches.length === 1 ? e.touches[0].clientX : null;
+        startY = startX === null ? null : e.touches[0].clientY;
+      },
+      { passive: true }
+    );
+    banner.addEventListener(
+      "touchend",
+      function (e) {
+        if (startX === null) return;
+        var dx = e.changedTouches[0].clientX - startX;
+        var dy = e.changedTouches[0].clientY - startY;
+        startX = null;
+        if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        goTo(index + (dx < 0 ? 1 : -1));
+        schedule();
+      },
+      { passive: true }
+    );
 
-    counterBtn.addEventListener("click", function () {
-      paused = !paused;
-      updateHud();
-      restartTimer();
-    });
-
-    document.addEventListener("visibilitychange", restartTimer);
-
+    document.addEventListener("visibilitychange", schedule);
     if ("IntersectionObserver" in window) {
-      var obs = new IntersectionObserver(
+      new IntersectionObserver(
         function (entries) {
-          inView = entries[0] && entries[0].isIntersecting;
-          restartTimer();
+          inView = entries[entries.length - 1].isIntersecting;
+          schedule();
         },
         { threshold: 0.05 }
-      );
-      obs.observe(banner);
+      ).observe(banner);
     }
   }
 
-  /* 4. Homepage Featured Project Section (Dungeon Adventure + Telemetry Strip) */
-  function initFeaturedProjects() {
-    if (!isFirstHomePage() || !FEATURED_PROJECTS.length) return;
-    var firstCard = document.querySelector("#board .index-card");
-    if (!firstCard || document.querySelector(".mm-featured-wrap")) return;
+  /* Tag filter above the post list */
+  function initPostFilter() {
+    var bar = document.querySelector(".mm-filter-bar");
+    var posts = Array.prototype.slice.call(document.querySelectorAll(".mm-post"));
+    if (!bar || !posts.length) return;
+    bar.hidden = false;
+    var root = document.documentElement;
+    var key = "";
+    var run = 0;
 
-    var container = firstCard.parentNode;
-    var wrap = document.createElement("section");
-    wrap.className = "mm-featured-wrap";
-
-    var headHtml =
-      '<div class="mm-home-section-head">' +
-      '<div class="mm-home-section-title">' +
-      '<span class="mm-home-section-mark" aria-hidden="true"></span>' +
-      '<span class="mm-home-section-cn">精选项目</span>' +
-      '<span class="mm-home-section-en">Featured</span>' +
-      "</div>" +
-      '<a class="mm-home-section-more" href="/portfolio/">全部作品集 →</a>' +
-      "</div>";
-
-    var cardsHtml = FEATURED_PROJECTS.map(function (p) {
-      var metricsHtml = (p.metrics || [])
-        .map(function (m) {
-          return (
-            '<div class="mm-metric-cell">' +
-            '<span class="mm-metric-val' +
-            (m.amber ? " mm-metric-val--amber" : "") +
-            '">' +
-            m.val +
-            "</span>" +
-            '<span class="mm-metric-label">' +
-            m.label +
-            "</span>" +
-            "</div>"
-          );
-        })
-        .join("");
-
-      var tagsHtml = p.tags
-        .map(function (t) {
-          return "<span>" + t + "</span>";
-        })
-        .join("");
-
-      return (
-        '<div class="mm-featured-card">' +
-        '<a class="mm-featured-media mm-tilt-target" href="' +
-        p.detailUrl +
-        '">' +
-        '<img src="' +
-        p.poster +
-        '" alt="' +
-        p.title +
-        '">' +
-        '<span class="mm-featured-badge">' +
-        p.badge +
-        "</span>" +
-        "</a>" +
-        '<div class="mm-featured-body">' +
-        '<h3 class="mm-featured-title">' +
-        p.title +
-        "</h3>" +
-        '<p class="mm-featured-sub">' +
-        p.subtitle +
-        "</p>" +
-        '<p class="mm-featured-desc">' +
-        p.desc +
-        "</p>" +
-        (metricsHtml
-          ? '<div class="mm-metrics-strip">' + metricsHtml + "</div>"
-          : "") +
-        '<div class="mm-featured-tags">' +
-        tagsHtml +
-        "</div>" +
-        '<div class="mm-featured-links">' +
-        '<a class="mm-featured-link mm-featured-link--primary" href="' +
-        p.detailUrl +
-        '">演示与详情 →</a>' +
-        '<a class="mm-featured-link" href="' +
-        p.extUrl +
-        '" target="_blank" rel="noopener">' +
-        p.extLabel +
-        ' ↗</a>' +
-        "</div>" +
-        "</div>" +
-        "</div>"
-      );
-    }).join("");
-
-    var postsHeadHtml =
-      '<div class="mm-home-section-head mm-home-section-head--posts">' +
-      '<div class="mm-home-section-title">' +
-      '<span class="mm-home-section-mark" aria-hidden="true"></span>' +
-      '<span class="mm-home-section-cn">近期记录</span>' +
-      '<span class="mm-home-section-en">Recent Posts</span>' +
-      "</div>" +
-      '<a class="mm-home-section-more" href="/archives/">归档 →</a>' +
-      "</div>";
-
-    wrap.innerHTML = headHtml + cardsHtml + postsHeadHtml;
-    container.insertBefore(wrap, firstCard);
-  }
-
-  /* 5. Editorial Date Rail + Hover Read Cue on Homepage Article Cards */
-  function initPostDateRails() {
-    var cards = document.querySelectorAll("#board .index-card");
-    if (!cards.length) return;
-
-    cards.forEach(function (card) {
-      if (card.querySelector(".mm-card-rail")) return;
-
-      var timeEl = card.querySelector(".index-btm time");
-      var dateText = timeEl ? timeEl.textContent.trim() : "";
-      var match = dateText.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
-
-      if (match) {
-        var year = match[1];
-        var mm = match[2].length === 1 ? "0" + match[2] : match[2];
-        var dd = match[3].length === 1 ? "0" + match[3] : match[3];
-
-        var rail = document.createElement("div");
-        rail.className = "mm-card-rail";
-        rail.setAttribute("aria-hidden", "true");
-        rail.innerHTML =
-          '<span class="mm-rail-md">' +
-          mm +
-          "." +
-          dd +
-          "</span>" +
-          '<span class="mm-rail-year">' +
-          year +
-          "</span>" +
-          '<span class="mm-rail-dot"></span>';
-
-        card.classList.add("mm-has-rail");
-        card.insertBefore(rail, card.firstChild);
-      }
-
-      var btm = card.querySelector(".index-btm");
-      if (btm && !btm.querySelector(".mm-card-cue")) {
-        var cue = document.createElement("span");
-        cue.className = "mm-card-cue";
-        cue.setAttribute("aria-hidden", "true");
-        cue.textContent = "阅读 →";
-        btm.appendChild(cue);
-      }
-    });
-  }
-
-  /* 6. Instant Client-Side Tag Filter Bar on Homepage */
-  function initHomepageFilters() {
-    if (!isHomepagePath()) return;
-    var cards = Array.prototype.slice.call(
-      document.querySelectorAll("#board .index-card")
-    );
-    if (cards.length < 3 || document.querySelector(".mm-filter-bar")) return;
-
-    var tagCounts = {};
-    var tagOrder = [];
-
-    cards.forEach(function (card) {
-      var cardTags = [];
-      var links = card.querySelectorAll('.index-btm a[href*="/tags/"]');
-      links.forEach(function (a) {
-        var raw = (a.textContent || "").replace(/^#/, "").trim();
-        if (!raw) return;
-        raw.split(/[，,]/).forEach(function (part) {
-          var t = part.trim();
-          if (!t || cardTags.indexOf(t) !== -1) return;
-          cardTags.push(t);
-          if (!tagCounts[t]) {
-            tagCounts[t] = 0;
-            tagOrder.push(t);
-          }
-          tagCounts[t]++;
-        });
+    function apply() {
+      posts.forEach(function (post) {
+        var tags = (post.getAttribute("data-tags") || "").split("|");
+        post.hidden = Boolean(key) && tags.indexOf(key) === -1;
       });
-      card.setAttribute("data-mm-tags", cardTags.join("|"));
-    });
-
-    if (tagOrder.length < 2) return;
-
-    tagOrder.sort(function (a, b) {
-      return tagCounts[b] - tagCounts[a];
-    });
-    var visibleTags = tagOrder.slice(0, 7);
-
-    var bar = document.createElement("div");
-    bar.className = "mm-filter-bar";
-    bar.setAttribute("role", "tablist");
-    bar.setAttribute("aria-label", "按标签筛选文章");
-
-    function createPill(label, key, count, active) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "mm-filter-pill" + (active ? " is-active" : "");
-      btn.setAttribute("data-filter", key);
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
-      btn.innerHTML =
-        label + '<span class="mm-filter-count">' + count + "</span>";
-      return btn;
     }
 
-    bar.appendChild(createPill("全部", "__all__", cards.length, true));
-    visibleTags.forEach(function (t) {
-      bar.appendChild(createPill(t, t, tagCounts[t], false));
-    });
-
-    var firstCard = cards[0];
-    firstCard.parentNode.insertBefore(bar, firstCard);
+    function nameRows(on) {
+      root.classList.toggle("mm-filtering", on);
+      posts.forEach(function (post, i) {
+        post.style.viewTransitionName = on ? "post-" + i : "";
+      });
+    }
 
     bar.addEventListener("click", function (e) {
       var btn = e.target.closest(".mm-filter-pill");
-      if (!btn) return;
-      var key = btn.getAttribute("data-filter");
-
-      bar.querySelectorAll(".mm-filter-pill").forEach(function (p) {
-        var active = p === btn;
-        p.classList.toggle("is-active", active);
-        p.setAttribute("aria-pressed", active ? "true" : "false");
+      if (!btn || btn.classList.contains("is-active")) return;
+      key = btn.getAttribute("data-filter");
+      bar.querySelectorAll(".mm-filter-pill").forEach(function (pill) {
+        var on = pill === btn;
+        pill.classList.toggle("is-active", on);
+        pill.setAttribute("aria-pressed", String(on));
       });
 
-      cards.forEach(function (card) {
-        var tags = (card.getAttribute("data-mm-tags") || "").split("|");
-        var show = key === "__all__" || tags.indexOf(key) !== -1;
-        card.classList.remove("mm-filter-enter");
-        card.style.transitionDelay = "";
-        if (show) {
-          card.classList.remove("mm-filter-hidden");
-          card.classList.add("mm-revealed");
-          if (!prefersReducedMotion) {
-            void card.offsetWidth;
-            card.classList.add("mm-filter-enter");
-          }
-        } else {
-          card.classList.add("mm-filter-hidden");
-        }
-      });
-    });
-  }
-
-  /* 7. Cursor-Following Glass Specular Sheen, Tactical Reticles & Micro-Tilt */
-  function initCardGlassSheen() {
-    var cards = document.querySelectorAll(
-      ".index-card, .mm-featured-card, .pf-item"
-    );
-    cards.forEach(function (card) {
-      card.classList.add("mm-sheen-card");
-      if (!card.querySelector(":scope > .mm-reticle")) {
-        var reticle = document.createElement("span");
-        reticle.className = "mm-reticle";
-        reticle.setAttribute("aria-hidden", "true");
-        card.appendChild(reticle);
+      if (!document.startViewTransition || prefersReducedMotion) {
+        apply();
+        return;
       }
-
-      if (!hasFinePointer || prefersReducedMotion) return;
-
-      var raf = null;
-      card.addEventListener("pointermove", function (e) {
-        if (raf) return;
-        raf = window.requestAnimationFrame(function () {
-          var rect = card.getBoundingClientRect();
-          var x = e.clientX - rect.left;
-          var y = e.clientY - rect.top;
-          card.style.setProperty("--mx", x.toFixed(1) + "px");
-          card.style.setProperty("--my", y.toFixed(1) + "px");
-          raf = null;
-        });
+      /* A quick second click replaces the running transition; only the
+         latest one may clean up. */
+      var id = ++run;
+      nameRows(true);
+      var applied = false;
+      var transition = document.startViewTransition(function () {
+        applied = true;
+        apply();
       });
-    });
-
-    /* Subtle 3D micro-tilt only on static preview image frames (never videos/iframes) */
-    if (!hasFinePointer || prefersReducedMotion) return;
-    var tiltTargets = document.querySelectorAll(
-      ".mm-tilt-target, .pf-frame--tilt"
-    );
-    tiltTargets.forEach(function (el) {
-      el.addEventListener("pointermove", function (e) {
-        var rect = el.getBoundingClientRect();
-        var nx = (e.clientX - rect.left) / rect.width - 0.5;
-        var ny = (e.clientY - rect.top) / rect.height - 0.5;
-        var rx = (-ny * 4.2).toFixed(2);
-        var ry = (nx * 4.2).toFixed(2);
-        el.style.transform =
-          "perspective(700px) rotateX(" +
-          rx +
-          "deg) rotateY(" +
-          ry +
-          "deg) translateY(-2px)";
-      });
-      el.addEventListener("pointerleave", function () {
-        el.style.transform = "";
+      transition.ready.catch(function () {});
+      /* Never let a stalled frame hold back the result */
+      setTimeout(function () {
+        if (applied) return;
+        apply();
+        transition.skipTransition();
+      }, 250);
+      transition.finished.finally(function () {
+        if (id === run) nameRows(false);
       });
     });
   }
 
-  /* 8. Subtle Magnetic Tactile Pull on Primary CTA Buttons */
-  function initMagneticPills() {
+  /* Portfolio tabs: mark the project on screen and keep its tab visible */
+  function initPortfolioTabs() {
+    var bar = document.querySelector(".pf-tabs");
+    if (!bar) return;
+    var links = Array.prototype.slice.call(bar.querySelectorAll("a"));
+    var items = links.map(function (link) {
+      return document.getElementById(link.getAttribute("href").slice(1));
+    });
+    var current = -1;
+
+    function update() {
+      var line = window.innerHeight * 0.35;
+      var next = -1;
+      items.forEach(function (item, i) {
+        if (item && item.getBoundingClientRect().top <= line) next = i;
+      });
+      /* The last project is too short to reach that line */
+      var bottom = document.documentElement.scrollHeight - window.innerHeight;
+      if (window.scrollY > 0 && window.scrollY >= bottom - 4) next = items.length - 1;
+      if (next === current) return;
+      current = next;
+      links.forEach(function (link, i) {
+        if (i === next) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+      if (next < 0) return;
+      bar.scrollTo({
+        left: links[next].offsetLeft - (bar.clientWidth - links[next].offsetWidth) / 2,
+        behavior: prefersReducedMotion ? "auto" : "smooth"
+      });
+    }
+
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+
+  /* Video covers: load the player only when the cover is clicked */
+  function initVideoCovers() {
+    document.querySelectorAll(".pf-cover").forEach(function (cover) {
+      cover.addEventListener("click", function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        var player;
+        if (cover.dataset.video) {
+          player = document.createElement("video");
+          player.src = cover.dataset.video;
+          player.controls = true;
+          player.autoplay = true;
+          player.tabIndex = 0;
+        } else {
+          player = document.createElement("iframe");
+          player.src = cover.dataset.player;
+          player.allow = "autoplay; fullscreen";
+          player.allowFullscreen = true;
+          player.setAttribute("scrolling", "no");
+        }
+        player.title = cover.dataset.title || "";
+        cover.replaceWith(player);
+        player.focus();
+      });
+    });
+  }
+
+  /* Primary buttons lean slightly towards the pointer */
+  function initMagneticButtons() {
     if (!hasFinePointer || prefersReducedMotion) return;
-    var btns = document.querySelectorAll(".mm-magnetic, .pf-btn-primary");
-    btns.forEach(function (btn) {
+    document.querySelectorAll(".mm-hero-btn--primary, .pf-btn--primary").forEach(function (btn) {
       btn.addEventListener("pointermove", function (e) {
         var rect = btn.getBoundingClientRect();
-        var dx = ((e.clientX - rect.left) / rect.width - 0.5) * 7;
-        var dy = ((e.clientY - rect.top) / rect.height - 0.5) * 5;
-        btn.style.transform =
-          "translate(" + dx.toFixed(1) + "px, " + (dy - 1.5).toFixed(1) + "px)";
+        var dx = ((e.clientX - rect.left) / rect.width - 0.5) * 6;
+        var dy = ((e.clientY - rect.top) / rect.height - 0.5) * 4;
+        btn.style.transform = "translate(" + dx.toFixed(1) + "px, " + dy.toFixed(1) + "px)";
       });
       btn.addEventListener("pointerleave", function () {
         btn.style.transform = "";
@@ -813,68 +523,28 @@
     });
   }
 
-  /* 9. Clean Lock Badge for Encrypted Posts on Homepage */
-  function initEncryptedPostBadges() {
-    var cards = document.querySelectorAll(".index-card");
-    cards.forEach(function (card) {
-      var tagLinks = card.querySelectorAll('.index-btm a[href*="/tags/"]');
-      var isEncrypted = false;
-      tagLinks.forEach(function (a) {
-        if (a.textContent && a.textContent.indexOf("加密") !== -1) {
-          isEncrypted = true;
-        }
-      });
-      if (!isEncrypted) return;
-
-      card.classList.add("mm-encrypted-card");
-      var excerpt = card.querySelector(".index-excerpt");
-      if (excerpt && !excerpt.textContent.trim()) {
-        var pill = document.createElement("div");
-        pill.className = "mm-encrypted-pill";
-        pill.innerHTML =
-          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-          '<rect x="5" y="11" width="14" height="10" rx="2"></rect>' +
-          '<path d="M8 11V7a4 4 0 0 1 8 0v4"></path>' +
-          "</svg>" +
-          "<span>私密文章 · 需输入密码查看</span>";
-        excerpt.replaceWith(pill);
-      }
-    });
-  }
-
-  /* 10. Gentle Scroll-Triggered Reveal */
-  function initScrollReveal() {
-    var targets = document.querySelectorAll(
-      ".index-card, .pf-item, .mm-featured-card"
-    );
-    if (!targets.length) return;
+  /* Projects fade in once as they come into view */
+  function initReveal() {
     if (prefersReducedMotion || !("IntersectionObserver" in window)) return;
-
     var observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            var el = entry.target;
-            el.classList.add("mm-revealed");
-            observer.unobserve(el);
-            /* Drop the stagger delay once shown, so hover transitions are not delayed too */
-            setTimeout(function () {
-              el.style.transitionDelay = "";
-            }, 600);
-          }
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("mm-revealed");
+          observer.unobserve(entry.target);
         });
       },
-      { threshold: 0.01, rootMargin: "0px 0px 80px 0px" }
+      { rootMargin: "0px 0px 120px 0px" }
     );
-
-    targets.forEach(function (el, idx) {
+    document.querySelectorAll(".mm-reveal-block, .pf-item").forEach(function (el) {
+      /* Anything already on screen stays put */
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
       el.classList.add("mm-reveal");
-      el.style.transitionDelay = Math.min(idx % 3, 2) * 40 + "ms";
       observer.observe(el);
     });
   }
 
-  /* 11. Article Reading Progress Bar */
+  /* Article reading progress */
   function initReadProgress() {
     if (!document.querySelector(".post-content")) return;
 
@@ -907,7 +577,7 @@
     update();
   }
 
-  /* 12. Minimalist Black-Cat Silhouette Peeking on Back-to-Top Button */
+  /* The cat on the back-to-top button */
   function initCatBackToTop() {
     var btn = document.getElementById("scroll-top-button");
     if (!btn || btn.querySelector(".mm-cat-peek")) return;
@@ -928,7 +598,7 @@
     btn.appendChild(svg);
   }
 
-  /* 13. Restrained Ambient Motes on Hero Banner Only */
+  /* Slow drifting motes over the banner; stops when it is off screen */
   function initBannerAmbient() {
     if (prefersReducedMotion) return;
     var banner = document.getElementById("banner");
@@ -1046,40 +716,18 @@
     draw();
   }
 
-  /* Portfolio video cover: load the player only when the cover is clicked */
-  function initVideoCovers() {
-    document.querySelectorAll(".pf-cover[data-player]").forEach(function (cover) {
-      cover.addEventListener("click", function (e) {
-        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-        e.preventDefault();
-        var frame = document.createElement("iframe");
-        frame.src = cover.getAttribute("data-player");
-        frame.title = cover.getAttribute("data-title") || "";
-        frame.allow = "autoplay; fullscreen";
-        frame.allowFullscreen = true;
-        frame.setAttribute("scrolling", "no");
-        cover.replaceWith(frame);
-        frame.focus();
-      });
-    });
-  }
-
   function boot() {
-    initNavHighlights();
-    initIndustrialChrome();
-    initHomepageHero();
-    initHeroSlideshow();
-    initFeaturedProjects();
-    initPostDateRails();
-    initHomepageFilters();
-    initEncryptedPostBadges();
-    initCardGlassSheen();
-    initMagneticPills();
-    initScrollReveal();
+    initNav();
+    initNavAutoHide();
+    initSlideshow();
+    initPostFilter();
+    initPortfolioTabs();
+    initVideoCovers();
+    initMagneticButtons();
+    initReveal();
     initReadProgress();
     initCatBackToTop();
     initBannerAmbient();
-    initVideoCovers();
   }
 
   if (document.readyState === "loading") {
